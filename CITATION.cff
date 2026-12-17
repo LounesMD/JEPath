@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code or the PADoom benchmark, please cite the paper."
+type: software
+title: "JEPath: a world model for first-person navigation"
+authors:
+  - family-names: "Meddahi"
+    given-names: "Lounès"
+  - family-names: "Ramzi"
+    given-names: "Elias"
+  - family-names: "Yin"
+    given-names: "Yuan"
+  - family-names: "Sigaud"
+    given-names: "Olivier"
+  - family-names: "Thome"
+    given-names: "Nicolas"
+license: MIT
+repository-code: "https://github.com/LounesMD/JEPath"
+preferred-citation:
+  type: article
+  title: "JEPath: a world model for first-person navigation"
+  authors:
+    - family-names: "Meddahi"
+      given-names: "Lounès"
+    - family-names: "Ramzi"
+      given-names: "Elias"
+    - family-names: "Yin"
+      given-names: "Yuan"
+    - family-names: "Sigaud"
+      given-names: "Olivier"
+    - family-names: "Thome"
+      given-names: "Nicolas"
+  journal: "arXiv preprint arXiv:XXXX.XXXXX"
+  year: 2026

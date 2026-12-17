@@ -1,0 +1,11 @@
+# Blind-GCIQL: the GCIQL network shown all-black frames when it acts; the goal vector (the agent's
+# own position and heading, and the goal position) is unchanged. `blind` applies at evaluation
+# only: training with this file is GCIQL's training, and a GCIQL checkpoint becomes Blind-GCIQL by
+# evaluating it with options.black_frames=true.
+# The paper's row evaluates the three GCIQL runs at the steps an evaluation on training maps picked
+# during training (checkpoints/blind_gciql_pdoom_s{42,43,44}.pt: steps 58000, 13000 and 15000);
+# that selection is not part of this release, which trains to the last step.
+base: gciql
+
+model:
+  blind: true

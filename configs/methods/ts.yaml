@@ -1,0 +1,79 @@
+# Temporal Straightening (Wang et al., 2026): the recipe of the paper's TS checkpoints. The
+# model is DINO-WM with a trained projector (8-channel tokens), LayerNorms on the pose and action
+# embeddings, and a curvature term computed on an aggregation head. The pose z-score
+# (stats.pose_zscore) is computed on the 95% of the training episodes TS trains on and stored in
+# the checkpoint.
+#
+# Top-down (ADoom) model: data.frame_transform=unit_square_resize (the centre crop would cut the
+# map), with --dataset adoom.
+method: ts
+
+model:
+  encoder:                        # frozen DINOv2 ViT-S/14 without registers: 14 x 14 patches
+    name: vit_small_patch14_dinov2.lvd142m
+    image_size: 196               # the 224-pixel frames are resized to this on the device
+    pretrained: true
+  projector:                      # 384 -> 192 -> 8 channels, two 3 x 3 convolutions on the grid
+    hidden_dim: 192
+    out_dim: 8
+  aggregation_head:               # 196 x 8 tokens -> 512 -> 512 -> 128, read by the loss only
+    hidden_dim: 512
+    out_dim: 128
+  num_actions: 19
+  history: 3                      # frames in the predictor's window
+  proprio_embed_dim: 10           # pose (x, y, sin yaw, cos yaw) -> 10 channels on every token
+  action_embed_dim: 10            # one-hot action -> 10 channels on every token
+  predictor:                      # block-causal ViT over 3 x 196 tokens of 8 + 10 + 10 channels
+    depth: 6
+    heads: 16
+    dim_head: 64
+    mlp_dim: 2048
+    dropout: 0.1
+
+loss:
+  curvature_weight: 0.1           # prediction loss + 0.1 x curvature of the pooled clip
+
+data:
+  regime: sliding_windows         # every 4-frame window of the training episodes ...
+  clip_len: 4                     # 3 frames in, the next frame of each predicted
+  order_seed: 0                   # ... in one permutation, replayed every epoch
+  frame_transform: unit_resize_crop   # short side to 224, centre crop, range [-1, 1]
+  frame_size: [224, 224]
+  val: {source: train_holdout, fraction: 0.05, seed: 42}   # 5% of the training episodes
+
+optim:
+  optimizer: adamw                # one AdamW, three parameter groups
+  lr: 5.0e-4                      # predictor; action and pose embeddings
+  weight_decay: 0.01
+  head_lr: 1.0e-5                 # projector and aggregation head
+  head_weight_decay: 0.0
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  grad_clip_norm: null
+
+schedule: null                    # constant learning rates
+
+train:
+  accelerator: gpu
+  devices: 1
+  seed: 0
+  precision: "32"                 # the method applies bf16 autocast itself (CUDA): networks in
+                                  # bf16, aggregation head and curvature in float32
+  matmul_precision: highest       # full float32 matmuls (planning runs at "high")
+  total_steps: 234000
+  batch_size: 32
+  per_device_batch_size: 32
+  num_workers: 16
+  log_every_steps: 100
+  val_every_steps: 0
+  val_every_epoch: true           # after every pass over the windows, and at the end
+  val_reduction: batch            # mean of the per-batch means
+  save_steps: [234000]
+  resume_every_steps: 5000
+
+# The paper's PDoom TS runs were rendered without camera bob: reproduce them with
+#     python eval_planning.py --checkpoint checkpoints/ts_pdoom.pt ... engine.vizdoom.view_bob=0
+# (the ADoom frames are drawn from the mask and do not bob).
+planning:
+  context_frames: 3
+  cost: {image: 1.0}              # latent error of the last imagined frame

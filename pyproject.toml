@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jepath"
+version = "1.0.0"
+description = "JEPath: a world model for first-person navigation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT AND CC-BY-NC-4.0 AND Apache-2.0"
+license-files = ["LICENSE", "LICENSES/*", "THIRD_PARTY_NOTICES.md"]
+# Lower bounds are the versions the release was tested with; requirements-lock.txt pins them all.
+# Exact pins here only where the version defines pixels or features: timm (the encoder's position
+# embedding resampling and the diffusion denoisers' layers), vizdoom (the engine and the Freedoom
+# textures of every first-person frame) and imageio-ffmpeg (the bytes of the collected videos).
+dependencies = [
+    "torch>=2.9.1",
+    "numpy>=1.26.4",
+    "einops>=0.8.1",
+    "omegaconf>=2.3.0",
+    "PyYAML>=6.0.3",
+    "pandas>=2.3.3",
+    "pyarrow>=22.0.0",
+    "torchcodec>=0.9.1",
+    "timm==1.0.22",
+    "lightning>=2.6.1",
+]
+
+[project.optional-dependencies]
+# Each engine extra also installs what data collection and pair building need.
+vizdoom = ["vizdoom==1.2.4", "imageio>=2.37.2", "imageio-ffmpeg==0.6.0", "scipy>=1.16.3"]
+# DeepMind Lab itself is built from source (docs/DMLAB.md).
+dmlab = ["dm-env>=1.6", "imageio>=2.37.2", "imageio-ffmpeg==0.6.0", "scipy>=1.16.3"]
+# AI2-THOR (ai2thor==5.0.0) was tested in its own Python, which the environment starts as a
+# server (docs/PROCTHOR.md); an install beside this package was not tested.
+procthor = ["imageio>=2.37.2", "imageio-ffmpeg==0.6.0", "scipy>=1.16.3"]
+diffusion = [
+    "diffusers>=0.36.0",
+    "lpips>=0.1.4",
+    "transformers>=4.57.6",
+    "huggingface_hub>=0.36.2",
+]
+dev = ["pytest>=9.0.2", "torchvision>=0.24.1"]
+
+[tool.setuptools.packages.find]
+include = ["jepath*"]
+
+[tool.setuptools.package-data]
+"jepath.envs" = ["*.ini"]
+"jepath.envs.dmlab" = ["levels/*.lua"]
+"jepath.third_party" = ["README.md"]
+"jepath.third_party.nwm" = ["LICENSE"]
+"jepath.third_party.rae_nwm" = ["LICENSE", "LICENSE-RAE", "LICENSE-SiT"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: needs a CUDA device",
+    "weights: downloads pretrained weights",
+    "engine: needs a simulator (ViZDoom, DeepMind Lab or AI2-THOR)",
+    "data: needs a dataset on disk",
+]
+
+[tool.black]
+line-length = 100
+
+[tool.isort]
+profile = "black"
+line_length = 100

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "split": "train",
+  "num_episodes": 8,
+  "num_frames": 147,
+  "action_dim": 19,
+  "units": "world units; yaw in degrees, counter-clockwise from +x",
+  "pose_minmax": {
+    "min": [-168.92454528808594, -560.0],
+    "max": [1204.0, 144.19686889648438]
+  },
+  "ego_motion": {
+    "stride": 1,
+    "count": 139,
+    "layout": ["dx_body", "dy_body", "dyaw_rad"],
+    "mean": [22.809766928750076, 3.245904246328252, 0.06113851484848396],
+    "std": [25.05134395484502, 25.683162967848098, 0.2499612034263876],
+    "sigma": [25.05, 25.68]
+  },
+  "pose_zscore": {
+    "layout": ["x", "y", "sin_yaw", "cos_yaw"],
+    "dtype": "float32",
+    "ddof": 1,
+    "episodes": "all",
+    "mean": [404.1056213378906, -265.5871887207031, -0.18816420435905457, -0.09464075416326523],
+    "std": [379.0277404785156, 231.45858764648438, 0.7091074585914612, 0.677753210067749]
+  }
+}

@@ -1,0 +1,54 @@
+# DMLab maze set 1: 50 DeepMind Lab mazes (25 of 9 x 9 cells, 25 of 11 x 11) for goal-reaching
+# navigation from the first person (paper table "DMLab evaluation"). Every maze is a training maze.
+# Paths are relative to this file; {map} stands for a maze name such as dmu9x9_01.
+name: dmlab
+engine: dmlab
+
+maps: scenarios/{map}.yaml    # scenario of a maze (jepath.envs.dmlab.DMLabNavEnv builds it)
+masks: masks/{map}.npz        # walkable mask of a maze (jepath.envs.masks.load_mask)
+
+splits:
+  seen: [
+    dmu9x9_01, dmu9x9_02, dmu9x9_03, dmu9x9_04, dmu9x9_05,
+    dmu9x9_06, dmu9x9_07, dmu9x9_08, dmu9x9_09, dmu9x9_10,
+    dmu9x9_11, dmu9x9_12, dmu9x9_13, dmu9x9_14, dmu9x9_15,
+    dmu9x9_16, dmu9x9_17, dmu9x9_18, dmu9x9_19, dmu9x9_20,
+    dmu9x9_21, dmu9x9_22, dmu9x9_23, dmu9x9_24, dmu9x9_25,
+    dmu11x11_01, dmu11x11_02, dmu11x11_03, dmu11x11_04, dmu11x11_05,
+    dmu11x11_06, dmu11x11_07, dmu11x11_08, dmu11x11_09, dmu11x11_10,
+    dmu11x11_11, dmu11x11_12, dmu11x11_13, dmu11x11_14, dmu11x11_15,
+    dmu11x11_16, dmu11x11_17, dmu11x11_18, dmu11x11_19, dmu11x11_20,
+    dmu11x11_21, dmu11x11_22, dmu11x11_23, dmu11x11_24, dmu11x11_25
+  ]
+
+# Score columns of the paper table besides the whole set.
+groups:
+  9x9: [
+    dmu9x9_01, dmu9x9_02, dmu9x9_03, dmu9x9_04, dmu9x9_05,
+    dmu9x9_06, dmu9x9_07, dmu9x9_08, dmu9x9_09, dmu9x9_10,
+    dmu9x9_11, dmu9x9_12, dmu9x9_13, dmu9x9_14, dmu9x9_15,
+    dmu9x9_16, dmu9x9_17, dmu9x9_18, dmu9x9_19, dmu9x9_20,
+    dmu9x9_21, dmu9x9_22, dmu9x9_23, dmu9x9_24, dmu9x9_25
+  ]
+  11x11: [
+    dmu11x11_01, dmu11x11_02, dmu11x11_03, dmu11x11_04, dmu11x11_05,
+    dmu11x11_06, dmu11x11_07, dmu11x11_08, dmu11x11_09, dmu11x11_10,
+    dmu11x11_11, dmu11x11_12, dmu11x11_13, dmu11x11_14, dmu11x11_15,
+    dmu11x11_16, dmu11x11_17, dmu11x11_18, dmu11x11_19, dmu11x11_20,
+    dmu11x11_21, dmu11x11_22, dmu11x11_23, dmu11x11_24, dmu11x11_25
+  ]
+
+# Evaluation pair sets, one file of (start, goal) pairs per maze.
+#   max_replans: plans per episode (budget = max_replans x the actions run per plan = 60 actions)
+#   frame_skip:  engine ticks per action
+pair_sets:
+  normal:
+    split: seen
+    pairs: pairs/normal/{map}.txt
+    max_replans: 6
+    frame_skip: 12
+  hard:
+    split: seen
+    pairs: pairs/hard/{map}.txt
+    max_replans: 6
+    frame_skip: 12

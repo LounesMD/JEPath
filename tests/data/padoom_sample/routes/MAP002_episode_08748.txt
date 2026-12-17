@@ -1,0 +1,33 @@
+# route MAP002_episode_08748 (seed 42, PADoom training data)
+spawn  (  +368.000,    +64.000)   heading=+299.566
+cp 1   (  +368.000,    +64.000)   heading=+299.564
+cp 2   (  +368.000,    +64.000)   heading=+299.564
+cp 3   (  +368.000,    +64.000)   heading=+299.564
+cp 4   (  +368.000,    +64.000)   heading=+299.564
+cp 5   (  +368.000,    +64.000)   heading=+299.564
+cp 6   (  +363.991,    +46.241)   heading=+292.533
+cp 7   (  +358.807,    +25.026)   heading=+292.533
+cp 8   (  +355.311,    +10.717)   heading=+292.533
+cp 9   (  +352.952,     +1.064)   heading=+292.533
+cp10   (  +346.293,    -22.942)   heading=+292.533
+cp11   (  +334.072,    -65.819)   heading=+292.533
+cp12   (  +312.655,   -108.284)   heading=+292.533
+cp13   (  +282.176,   -143.570)   heading=+292.533
+cp14   (  +245.585,   -174.014)   heading=+292.533
+cp15   (  +204.871,   -201.192)   heading=+292.533
+
+# action  1: 0
+# action  2: 0
+# action  3: 0
+# action  4: 0
+# action  5: 0
+# action  6: 15
+# action  7: 0
+# action  8: 0
+# action  9: 0
+# action 10: 13
+# action 11: 13
+# action 12: 3
+# action 13: 3
+# action 14: 3
+# action 15: 3

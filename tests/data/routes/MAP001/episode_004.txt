@@ -1,0 +1,51 @@
+# route episode_004 of MAP001 (seed 42, seen_normal routes)
+spawn  (   +12.000,   -484.000)   heading=+256.865
+cp 1   (   +12.000,   -484.000)   heading=+263.892
+cp 2   (   +12.000,   -484.000)   heading=+286.743
+cp 3   (   +12.000,   -484.000)   heading=+314.868
+cp 4   (   +12.000,   -484.000)   heading=+342.993
+cp 5   (   +12.000,   -484.000)   heading=+11.118
+cp 6   (   +25.958,   -481.257)   heading=+11.118
+cp 7   (   +56.661,   -475.222)   heading=+11.118
+cp 8   (   +98.798,   -467.851)   heading=+4.087
+cp 9   (  +148.721,   -463.432)   heading=+341.235
+cp10   (  +203.076,   -466.847)   heading=+341.235
+cp11   (  +260.285,   -476.115)   heading=+341.235
+cp12   (  +319.673,   -488.474)   heading=+348.267
+cp13   (  +381.626,   -487.823)   heading=+11.118
+cp14   (  +437.989,   -464.343)   heading=+39.243
+cp15   (  +477.992,   -421.317)   heading=+67.368
+cp16   (  +508.366,   -392.031)   heading=+39.243
+cp17   (  +531.164,   -392.009)   heading=+11.118
+cp18   (  +563.987,   -391.708)   heading=+11.118
+cp19   (  +606.797,   -388.017)   heading=+11.118
+cp20   (  +649.872,   -384.009)   heading=+11.118
+cp21   (  +677.367,   -384.009)   heading=+18.149
+cp22   (  +708.323,   -373.433)   heading=+41.001
+cp23   (  +730.353,   -339.064)   heading=+69.126
+cp24   (  +748.074,   -293.318)   heading=+69.126
+
+# action  1: 1
+# action  2: 1
+# action  3: 1
+# action  4: 1
+# action  5: 1
+# action  6: 10
+# action  7: 10
+# action  8: 12
+# action  9: 12
+# action 10: 10
+# action 11: 10
+# action 12: 11
+# action 13: 17
+# action 14: 17
+# action 15: 17
+# action 16: 12
+# action 17: 12
+# action 18: 10
+# action 19: 10
+# action 20: 10
+# action 21: 17
+# action 22: 17
+# action 23: 17
+# action 24: 10

@@ -1,0 +1,12 @@
+# DMLab: the first-person view of the DMLab maze-set-1 dataset (50 DeepMind Lab mazes, 25 of
+# 9 x 9 cells and 25 of 11 x 11, 585 training and 73 test episodes per maze, collected like
+# PADoom). Set the folder with dataset.root=/path/to/DMLab.
+name: dmlab
+root: ???                    # holds perspective_train/, perspective_test/ and stats.json
+view: perspective
+train_dir: perspective_train
+test_dir: perspective_test
+action_dim: 19               # the navigation action table (same indices as PADoom)
+stats_file: stats.json       # written by scripts/compute_stats.py
+# Recorded in DeepMind Lab (benchmark/dmlab/scenarios/*.yaml): 240 x 320 frames, 12 engine ticks
+# of 16 ms per action.

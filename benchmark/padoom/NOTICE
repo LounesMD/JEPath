@@ -1,0 +1,31 @@
+PADoom maps: third-party credits
+================================
+
+Map generator
+-------------
+The 100 maps in maps/ were generated with OBSIDIAN 21 "Tabs of Terror" (Build 2025.12.26),
+https://github.com/obsidian-level-maker/Obsidian, and then prepared for navigation (see
+README.md). OBSIDIAN is (C) 2018-2023 its contributors and is based on the OBLIGE Level Maker,
+(C) 2006-2017 Andrew Apted. OBSIDIAN is distributed under the GNU General Public License,
+version 2 or later.
+
+Every map keeps the generator's OBSIDATA lump, which lists the OBSIDIAN contributors and records
+the generator settings and seed of that map. The maps also contain lumps provided by the
+generator: TITLEPIC, INTERPIC, ENDOOM, DEHACKED, MAPINFO, the flats O_PILL, O_BOLT, O_RELIEF,
+O_CARVE, O_BLACK and LIFTFLAT, and the textures O_INVIST, VINEDUDE and O_NEON.
+
+Game data
+---------
+The maps are played on Freedoom: Phase 2 (freedoom2.wad), which is not redistributed here: it is
+bundled with ViZDoom. Freedoom is Copyright (c) 2001-2024 Contributors to the Freedoom project and
+is distributed under the BSD 3-clause licence, https://freedoom.github.io.
+
+Engine
+------
+The maps are run with ViZDoom (https://github.com/Farama-Foundation/ViZDoom), which is based on
+ZDoom. ViZDoom is installed separately and is not redistributed here.
+
+Licence of the maps
+-------------------
+The licence under which the generated maps are redistributed has not been decided. Nothing in this
+folder grants a licence to them.

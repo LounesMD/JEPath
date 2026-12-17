@@ -1,0 +1,11 @@
+# ADoom: the top-down view of the PADoom dataset (the same episodes as PDoom, drawn from the
+# walkable mask with a red dot at the agent's position). Set dataset.root=/path/to/PADoom.
+name: adoom
+root: ???                    # holds bev_train/, bev_test/ and stats.json
+view: bev
+train_dir: bev_train
+test_dir: bev_test
+action_dim: 19               # the navigation action table
+stats_file: stats.json       # written by scripts/compute_stats.py (identical for both views)
+# Drawn by jepath.envs.topdown.TopDownRenderer (240 x 320 frames, a red dot of radius 4.5 px) at
+# the poses of the PDoom episodes.

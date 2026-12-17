@@ -1,0 +1,7 @@
+# DINO-WM_prop: the DINO-WM weights planned with DINO-WM's own objective, the image cost plus the
+# error between the imagined pose embedding and the embedding of the goal pose.
+#     python eval_planning.py --checkpoint checkpoints/dino_wm_pdoom.pt --planning dino_wm_prop ...
+base: dino_wm
+
+planning:
+  cost: {image: 1.0, proprio: 1.0}

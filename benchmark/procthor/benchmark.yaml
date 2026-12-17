@@ -1,0 +1,62 @@
+# ProcTHOR: 50 ProcTHOR-10k houses for long-horizon first-person navigation (AI2-THOR).
+# Paths are relative to this file; {map} stands for a house name such as pth_train_03338.
+name: procthor
+engine: procthor
+
+maps: scenarios/{map}.yaml    # scenario of a house; its house file is scenarios/houses/{map}.json
+masks: masks/{map}.npz        # walkable mask of a house: AI2-THOR's configuration space (README)
+
+# The training dataset was collected in all 50 houses. Order = position in
+# scenarios/house_set1.json; the dataset's episodes of the house at position p are named
+# MAP<301 + p>_<house>_episode_<n>.
+splits:
+  seen: [
+    pth_train_03338, pth_train_00987, pth_train_01152, pth_train_03643, pth_train_00650,
+    pth_train_09010, pth_train_00307, pth_train_03427, pth_train_08134, pth_train_04168,
+    pth_train_07908, pth_train_05992, pth_train_00297, pth_train_06708, pth_train_04589,
+    pth_train_05973, pth_train_05421, pth_train_05774, pth_train_03339, pth_train_00078,
+    pth_train_02347, pth_train_00863, pth_train_02584, pth_train_02491, pth_train_09791,
+    pth_train_05258, pth_train_02927, pth_train_09327, pth_train_03314, pth_train_07910,
+    pth_train_09794, pth_train_03558, pth_train_09572, pth_train_03950, pth_train_05926,
+    pth_train_09578, pth_train_07141, pth_train_01346, pth_train_04757, pth_train_04870,
+    pth_train_07954, pth_train_03994, pth_train_02393, pth_train_05231, pth_train_09439,
+    pth_train_07987, pth_train_06224, pth_train_08154, pth_train_02023, pth_train_00805
+  ]
+
+# Houses by number of rooms (the stratification of the house selection), for per-group scores.
+groups:
+  rooms_3: [
+    pth_train_03338, pth_train_09010, pth_train_07908, pth_train_05973, pth_train_02347,
+    pth_train_05258, pth_train_09794, pth_train_09578, pth_train_07954, pth_train_07987
+  ]
+  rooms_4: [
+    pth_train_00987, pth_train_00307, pth_train_05992, pth_train_05421, pth_train_00863,
+    pth_train_02927, pth_train_03558, pth_train_07141, pth_train_03994, pth_train_06224
+  ]
+  rooms_5: [
+    pth_train_01152, pth_train_03427, pth_train_00297, pth_train_05774, pth_train_02584,
+    pth_train_09327, pth_train_09572, pth_train_01346, pth_train_02393, pth_train_08154
+  ]
+  rooms_6_7: [
+    pth_train_03643, pth_train_08134, pth_train_06708, pth_train_03339, pth_train_02491,
+    pth_train_03314, pth_train_03950, pth_train_04757, pth_train_05231, pth_train_02023
+  ]
+  rooms_8_10: [
+    pth_train_00650, pth_train_04168, pth_train_04589, pth_train_00078, pth_train_09791,
+    pth_train_07910, pth_train_05926, pth_train_04870, pth_train_09439, pth_train_00805
+  ]
+
+# Evaluation pair sets, one file of (start, goal) pairs per house (1 to 4 pairs, 171 in all).
+#   max_replans: plans per episode (the action budget is max_replans x the actions run per plan)
+#   frame_skip:  engine composites per action
+pair_sets:
+  long_horizon:               # "Full length": whole expert routes, geodesic >= 688 units
+    split: seen
+    pairs: pairs/long_horizon/{map}.txt
+    max_replans: 12
+    frame_skip: 1
+  medium_length:              # the same routes, goal at 3/4 of the expert's actions
+    split: seen
+    pairs: pairs/medium_length/{map}.txt
+    max_replans: 12
+    frame_skip: 1

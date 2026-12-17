@@ -1,0 +1,73 @@
+# RAE-NWM baseline (Table 1): RAE-NWM trained on PDoom, the recipe of the paper's run. This file
+# follows the co-authors' code where it differs from the paper's text: the backbone has patch
+# size 1 (256 tokens per frame); the learning rate decays linearly from 1e-4 to 1e-6; an optimizer
+# step accumulates 2 batches of 32 windows and every window's target is used 4 times with
+# independent noise and time; the planner samples 128 candidates and keeps 32 elites.
+method: rae_nwm
+
+model:
+  size: CDiT-M/2                  # backbone depth 12, width 512, 8 heads, patch 1
+  head: {width: 2048, depth: 2, heads: 16}   # DDT head; 254,041,164 parameters in total
+  image_size: 224                 # frames squashed to 224 x 224 (no crop)
+  context_frames: 4
+  num_actions: 19
+  time_unit: 128                  # one frame of elapsed time = 1 / 128 (the original's unit)
+  tokenizer:                      # frozen DINOv2-B with registers: 224 x 224 -> 768 x 16 x 16
+    name: facebook/dinov2-with-registers-base
+    revision: a1d738ccfa7ae170945f210395d99dde8adb1805
+    stats_repo: nyu-visionx/RAE-collections
+    stats_file: stats/dinov2/wReg_base/imagenet1k/stat.pt
+    stats_revision: 1be4f03273523431f099a934da4cf1940dc6039f
+
+loss:                             # flow matching: velocity of the linear data -> noise path
+  targets_per_clip: 4             # each window's target drawn 4 times (4 noises, 4 times)
+  time_shift_base: 4096           # time shift sqrt(768 * 16 * 16 / 4096) = 6.93
+
+data:
+  regime: sliding_windows         # every 5-frame window (4 context frames + the target)
+  clip_len: 5
+  frame_transform: unit_square_resize   # antialiased bilinear squash to 224 x 224, [-1, 1]
+  frame_size: [224, 224]
+  order_seed: null                # a fresh permutation of the windows every epoch
+
+optim:
+  optimizer: adamw                # one group, no weight decay
+  lr: 1.0e-4
+  betas: [0.9, 0.95]
+  eps: 1.0e-8
+  weight_decay: 0.0
+  grad_clip_norm: 1.0
+  ema_decay: 0.9999               # weight average after every optimizer step; planned with
+
+schedule:                         # linear decay from the first update: 1e-4 -> 1e-6 at step 117000
+  warmup_steps: 0
+  decay_start_step: 0
+  decay_steps: 117000
+  final_factor: 0.01
+
+train:
+  accelerator: gpu
+  devices: 1
+  seed: 0
+  precision: "32"                 # the method applies bfloat16 autocast itself, with torch's
+                                  # weight cache on, as the paper's run (the loop's turns it off)
+  matmul_precision: high          # TF32 matmuls, as the original trainer
+  total_steps: 117000
+  batch_size: 64                  # windows per optimizer step = 2 accumulated batches of 32
+  per_device_batch_size: 32
+  num_workers: 8
+  log_every_steps: 100
+  val_every_steps: 0              # no validation
+  val_every_epoch: false
+  val_reduction: clip
+  save_steps: [117000]
+  resume_every_steps: 2000
+
+planning:
+  context_frames: 4
+  cost: {image: 1.0}              # MSE between the last imagined latent and the goal latent
+  cem: {num_samples: 128, num_elites: 32, iterations: 5}
+  sampler:
+    grid_points: 50               # Euler time grid: 49 velocity evaluations per imagined frame
+    compile: null                 # torch.compile mode of the denoiser; the paper's runs used
+                                  # default (compiled and eager samples differ slightly)

@@ -1,0 +1,25 @@
+# Exact versions the release was tested with (Python 3.11, Linux x86_64, CUDA 12.8 torch wheels):
+# the dependencies of pyproject.toml and of all its extras. Not listed: DeepMind Lab (built from
+# source, docs/DMLAB.md) and ai2thor==5.0.0 (tested in its own Python 3.10 environment,
+# docs/PROCTHOR.md).
+torch==2.9.1
+torchvision==0.24.1
+numpy==1.26.4
+einops==0.8.1
+omegaconf==2.3.0
+PyYAML==6.0.3
+pandas==2.3.3
+pyarrow==22.0.0
+torchcodec==0.9.1
+timm==1.0.22
+lightning==2.6.1
+vizdoom==1.2.4
+imageio==2.37.2
+imageio-ffmpeg==0.6.0
+scipy==1.16.3
+dm-env==1.6
+diffusers==0.36.0
+lpips==0.1.4
+transformers==4.57.6
+huggingface_hub==0.36.2
+pytest==9.0.2

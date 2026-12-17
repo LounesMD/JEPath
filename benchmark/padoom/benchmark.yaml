@@ -1,0 +1,49 @@
+# PADoom: 100 procedurally generated Doom II maps for goal-reaching navigation.
+# Paths are relative to this file; {map} stands for a map name such as MAP001.
+name: padoom
+engine: vizdoom
+
+maps: maps/{map}.cfg      # ViZDoom scenario of a map; its .wad sits beside it
+masks: masks/{map}.npz    # walkable mask of a map (jepath.envs.masks.load_mask)
+
+# The training datasets were collected on the seen maps only.
+splits:
+  seen: [
+    MAP001, MAP002, MAP003, MAP004, MAP005, MAP006, MAP007, MAP008, MAP009, MAP010,
+    MAP011, MAP012, MAP013, MAP014, MAP015, MAP016, MAP017, MAP018, MAP019, MAP020,
+    MAP021, MAP022, MAP023, MAP024, MAP025, MAP026, MAP027, MAP028, MAP029, MAP030,
+    MAP031, MAP032, MAP033, MAP034, MAP035, MAP036, MAP037, MAP038, MAP039, MAP040,
+    MAP041, MAP042, MAP043, MAP044, MAP045, MAP046, MAP047, MAP048, MAP049, MAP050
+  ]
+  unseen: [
+    MAP051, MAP052, MAP053, MAP054, MAP055, MAP056, MAP057, MAP058, MAP059, MAP060,
+    MAP061, MAP062, MAP063, MAP064, MAP065, MAP066, MAP067, MAP068, MAP069, MAP070,
+    MAP071, MAP072, MAP073, MAP074, MAP075, MAP076, MAP077, MAP078, MAP079, MAP080,
+    MAP081, MAP082, MAP083, MAP084, MAP085, MAP086, MAP087, MAP088, MAP089, MAP090,
+    MAP091, MAP092, MAP093, MAP094, MAP095, MAP096, MAP097, MAP098, MAP099, MAP100
+  ]
+
+# Evaluation pair sets, one file of (start, goal) pairs per map of the split.
+#   max_replans: plans per episode (the action budget is max_replans x the actions run per plan)
+#   frame_skip:  engine tics per action
+pair_sets:
+  seen_normal:
+    split: seen
+    pairs: pairs/seen_normal/{map}.txt
+    max_replans: 6
+    frame_skip: 4
+  seen_hard:
+    split: seen
+    pairs: pairs/seen_hard/{map}.txt
+    max_replans: 6
+    frame_skip: 4
+  unseen_normal:
+    split: unseen
+    pairs: pairs/unseen_normal/{map}.txt
+    max_replans: 6
+    frame_skip: 4
+  unseen_hard:
+    split: unseen
+    pairs: pairs/unseen_hard/{map}.txt
+    max_replans: 6
+    frame_skip: 4

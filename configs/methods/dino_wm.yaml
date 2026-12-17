@@ -1,0 +1,62 @@
+# DINO-WM (Zhou et al., 2024): the recipe of the paper's DINO-WM checkpoints (rows DINO-WM and
+# DINO-WM_prop, one set of weights). The pose z-score (stats.pose_zscore) comes from the dataset's
+# stats.json and is stored in the checkpoint.
+#
+# Top-down (ADoom) model: data.frame_transform=unit_square_resize (the centre crop would cut the
+# map), with --dataset adoom.
+method: dino_wm
+
+model:
+  encoder:                        # frozen DINOv2 ViT-S/14 without registers: 14 x 14 patches
+    name: vit_small_patch14_dinov2.lvd142m
+    image_size: 196               # the 224-pixel frames are resized to this on the device
+    pretrained: true
+  num_actions: 19
+  history: 3                      # frames in the predictor's window
+  proprio_embed_dim: 10           # pose (x, y, sin yaw, cos yaw) -> 10 channels on every token
+  action_embed_dim: 10            # one-hot action -> 10 channels on every token
+  predictor:                      # block-causal ViT over 3 x 196 tokens of 384 + 10 + 10 channels
+    depth: 6
+    heads: 16
+    dim_head: 64
+    mlp_dim: 2048
+    dropout: 0.1
+
+data:
+  regime: sliding_windows         # every 4-frame window of every episode ...
+  clip_len: 4                     # 3 frames in, the next frame of each predicted
+  order_seed: 0                   # ... in one permutation, replayed every epoch
+  frame_transform: unit_resize_crop   # short side to 224, centre crop, range [-1, 1]
+  frame_size: [224, 224]
+  val: {source: test, first_episodes: 300}
+
+optim:
+  optimizer: adamw                # one group: weight decay on every trainable tensor
+  lr: 5.0e-4
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  weight_decay: 0.01
+  grad_clip_norm: null
+
+schedule: null                    # constant learning rate
+
+train:
+  accelerator: gpu
+  devices: 1
+  seed: 0
+  precision: "32"
+  matmul_precision: highest       # full float32 matmuls (planning runs at "high")
+  total_steps: 234000
+  batch_size: 32
+  per_device_batch_size: 32
+  num_workers: 16
+  log_every_steps: 100
+  val_every_steps: 0
+  val_every_epoch: true           # after every pass over the windows, and at the end
+  val_reduction: batch            # mean of the per-batch means
+  save_steps: [234000]
+  resume_every_steps: 5000
+
+planning:
+  context_frames: 3
+  cost: {image: 1.0}              # latent error of the last imagined frame

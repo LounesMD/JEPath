@@ -1,0 +1,44 @@
+# Closed-loop evaluation protocol of the paper's planning tables (eval_planning.py).
+# Every value is the one the published runs used; `key=value` on the command line overrides it
+# (a key that is not in this file is refused). Per-method settings (context frames K, planning
+# cost, CEM size) come from the checkpoint's `planning:` block, the action budget from the pair
+# set in benchmark/<name>/benchmark.yaml.
+
+name: null              # row name in run.json; null = the method (or --planning variant),
+                        # prefixed with blind_ for black frames
+topdown:                # the top-down (ADoom) view, drawn from the walkable mask
+  marker: dot           # the ADoom datasets' marker; triangle_bluetip also shows the heading
+  marker_scale: 1.0
+  out_size: [320, 240]  # (width, height): the frame size of the datasets
+engine:                 # extra arguments of each engine's adapter
+  vizdoom:
+    view_bob: 0.25      # camera bob of the published runs (the datasets were recorded with 0)
+replan_every: 10        # actions executed per plan; a policy decides at every action
+budget: null            # actions per episode; null = max_replans of the pair set x replan_every
+options:
+  black_frames: false   # every frame shown to the agent replaced by zeros (the Blind rows)
+  pose_noise:           # Gaussian noise on the pose a planner integrates from
+    position: 0.0       # standard deviation, world units
+    yaw: 0.0            # standard deviation, degrees
+
+planner:
+  matmul_precision: high  # TF32 matmuls; the goal observation is encoded at "highest"
+  engine_seed: null       # null = the planner seed (ViZDoom frames on flickering maps depend on it)
+  warmup_tics:            # idle sub-steps between the episode reset and the first restore
+    vizdoom: 17           # the engine phase of the published runs (the camera bob is periodic)
+    dmlab: 16             # idle engine ticks after the maze restart
+    procthor: 0           # AI2-THOR has no input delay to wait out
+  cem:
+    num_samples: 150      # candidates per iteration, the greedy one included
+    num_elites: 30
+    iterations: 5
+    horizon: 10           # actions imagined per candidate (= replan_every)
+    temperature: 2.0      # the logits are divided by it before sampling: a flatter distribution
+    smoothing: 1.0        # pseudo-count per action when the distribution is refitted
+
+policy:
+  matmul_precision: highest
+  engine_seed: 0          # engine seed of the published policy evaluations
+  seed: 0                 # episode reseed; a greedy policy draws no random number
+  warmup_tics:
+    vizdoom: 16

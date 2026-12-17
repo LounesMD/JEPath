@@ -1,0 +1,11 @@
+# PDoom: the first-person view of the PADoom dataset (50 seen maps, 585 training and 73 test
+# episodes per map). Set the folder with dataset.root=/path/to/PADoom.
+name: pdoom
+root: ???                    # holds perspective_train/, perspective_test/ and stats.json
+view: perspective
+train_dir: perspective_train
+test_dir: perspective_test
+action_dim: 19               # the navigation action table
+stats_file: stats.json       # written by scripts/compute_stats.py
+# Recorded by scripts/collect_dataset.py in ViZDoom: 240 x 320 frames, 4 engine tics per action,
+# no camera bob.

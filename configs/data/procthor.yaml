@@ -1,0 +1,12 @@
+# ProcTHOR: the first-person view of the ProcTHOR dataset (the 50 houses of
+# benchmark/procthor, 585 training and 73 test episodes per house, collected like PADoom).
+# Set the folder with dataset.root=/path/to/ProcTHOR.
+name: procthor
+root: ???                    # holds perspective_train/, perspective_test/ and stats.json
+view: perspective
+train_dir: perspective_train
+test_dir: perspective_test
+action_dim: 19               # the navigation action table (same indices as PADoom)
+stats_file: stats.json       # written by scripts/compute_stats.py
+# Recorded in AI2-THOR (scripts/collect_dataset.py): 240 x 320 frames, one action = one composite
+# of native moves, 0.5 m (40 world units) per move and 30 degrees per turn.

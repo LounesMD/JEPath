@@ -1,0 +1,43 @@
+# GCIQL: goal-conditioned discrete implicit Q-learning, the recipe of the paper's GCIQL row
+# (checkpoints/gciql_pdoom_s{42,43,44}.pt: training seeds 42, 43 and 44, the weights after the last
+# step). The pose box (stats.pose_minmax) comes from the dataset's stats.json and is stored in the
+# checkpoint. Train with train_policy.py.
+method: gciql
+
+model:
+  num_actions: 19
+  frame_size: ${data.frame_size}  # the 240 x 320 frame through a 5 x 5 box mean
+  width: 32                       # convolution channels 32, 64, 128, 256
+  feature_dim: 256
+  hidden_dim: 512
+  blind: false                    # true: the policy acts on all-black frames (Blind-GCIQL)
+
+loss:
+  augment_pad: 4                  # random shift of up to 4 pixels per axis; 0: no augmentation
+  expectile: 0.9                  # of the value regression
+  temperature: 3.0                # beta of the advantage weight exp(beta (Q - V))
+  awr_clip: 100.0                 # cap of the advantage weight
+  gamma: 0.97
+  polyak: 0.005                   # target critics move by this share after every step
+  reward_scale: 100.0             # r = (d_t - d_t+1) / reward_scale, d: world distance to the goal
+  done_radius: 50.0               # done = d_t+1 < done_radius (world units)
+
+data:
+  regime: transitions             # relabelled transitions from a frame cache in device memory
+  clip_len: 10                    # window: goal = its last record, state = one of the 9 before
+  frame_transform: area_downsample
+  frame_size: [48, 64]
+  val: {source: test}             # diagnostics logged on test transitions
+
+optim:                            # three Adam: actor, both critics, value function
+  lr: 3.0e-4
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+
+train:
+  seed: 42                        # the paper's runs: 42, 43, 44
+  device: cuda
+  steps: 60000                    # the result is the weights after the last step
+  batch_size: 256
+  log_every_steps: 500            # running losses, and diagnostics on 512 test transitions
+  frame_cache: null               # file prefix keeping the decoded frames on disk across runs

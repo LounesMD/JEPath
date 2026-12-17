@@ -1,0 +1,77 @@
+# route episode_002 of MAP001 (seed 42, seen_normal routes)
+spawn  (  -276.000,   -560.000)   heading=+310.652
+cp 1   (  -276.000,   -560.000)   heading=+317.681
+cp 2   (  -276.000,   -560.000)   heading=+340.532
+cp 3   (  -276.000,   -560.000)   heading=+8.657
+cp 4   (  -261.936,   -557.859)   heading=+8.657
+cp 5   (  -231.002,   -553.149)   heading=+8.657
+cp 6   (  -188.586,   -547.594)   heading=+1.626
+cp 7   (  -138.295,   -543.085)   heading=+1.626
+cp 8   (   -82.683,   -539.429)   heading=+1.626
+cp 9   (   -23.482,   -536.347)   heading=+1.626
+cp10   (   +37.042,   -521.434)   heading=+8.657
+cp11   (   +94.481,   -489.410)   heading=+31.509
+cp12   (  +138.852,   -441.137)   heading=+59.634
+cp13   (  +175.045,   -400.428)   heading=+59.634
+cp14   (  +219.765,   -394.983)   heading=+52.603
+cp15   (  +231.938,   -392.498)   heading=+29.751
+cp16   (  +231.950,   -399.680)   heading=+1.626
+cp17   (  +246.171,   -408.825)   heading=+1.626
+cp18   (  +277.392,   -413.487)   heading=+8.657
+cp19   (  +319.296,   -411.344)   heading=+31.509
+cp20   (  +365.933,   -400.121)   heading=+31.509
+cp21   (  +384.981,   -400.020)   heading=+24.478
+cp22   (  +414.197,   -400.020)   heading=+24.478
+cp23   (  +449.871,   -400.020)   heading=+24.478
+cp24   (  +490.323,   -398.139)   heading=+24.478
+cp25   (  +528.100,   -392.020)   heading=+24.478
+cp26   (  +549.599,   -392.020)   heading=+24.478
+cp27   (  +582.120,   -388.373)   heading=+24.478
+cp28   (  +608.887,   -384.020)   heading=+24.478
+cp29   (  +632.565,   -384.020)   heading=+24.478
+cp30   (  +664.950,   -384.020)   heading=+24.478
+cp31   (  +698.878,   -378.593)   heading=+31.509
+cp32   (  +728.465,   -349.610)   heading=+54.360
+cp33   (  +756.943,   -308.976)   heading=+54.360
+cp34   (  +788.781,   -263.934)   heading=+54.360
+cp35   (  +822.887,   -215.918)   heading=+54.360
+cp36   (  +858.522,   -165.896)   heading=+54.360
+cp37   (  +895.893,   -115.070)   heading=+47.329
+
+# action  1: 1
+# action  2: 1
+# action  3: 1
+# action  4: 10
+# action  5: 10
+# action  6: 12
+# action  7: 10
+# action  8: 10
+# action  9: 10
+# action 10: 17
+# action 11: 17
+# action 12: 17
+# action 13: 10
+# action 14: 15
+# action 15: 15
+# action 16: 15
+# action 17: 10
+# action 18: 11
+# action 19: 11
+# action 20: 10
+# action 21: 12
+# action 22: 10
+# action 23: 10
+# action 24: 10
+# action 25: 10
+# action 26: 10
+# action 27: 10
+# action 28: 10
+# action 29: 10
+# action 30: 10
+# action 31: 17
+# action 32: 17
+# action 33: 10
+# action 34: 10
+# action 35: 10
+# action 36: 10
+# action 37: 12

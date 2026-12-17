@@ -1,0 +1,12 @@
+# conda env create -f environment.yml && conda activate jepath
+# FFmpeg 6.1.1 provides the shared libraries torchcodec decodes the videos with.
+name: jepath
+channels:
+  - defaults
+dependencies:
+  - python=3.11.14
+  - ffmpeg=6.1.1
+  - pip
+  - pip:
+      - -r requirements-lock.txt
+      - -e .

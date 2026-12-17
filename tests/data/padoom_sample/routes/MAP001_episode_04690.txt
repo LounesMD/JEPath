@@ -1,0 +1,49 @@
+# route MAP001_episode_04690 (seed 42, PADoom training data)
+spawn  (  +728.000,   -560.000)   heading=+58.948
+cp 1   (  +717.906,   -554.760)   heading=+65.978
+cp 2   (  +705.689,   -548.690)   heading=+65.978
+cp 3   (  +697.448,   -544.595)   heading=+65.978
+cp 4   (  +691.889,   -541.833)   heading=+65.978
+cp 5   (  +688.140,   -539.970)   heading=+73.010
+cp 6   (  +674.424,   -537.171)   heading=+95.861
+cp 7   (  +648.627,   -539.332)   heading=+123.986
+cp 8   (  +608.662,   -538.286)   heading=+123.986
+cp 9   (  +555.192,   -529.294)   heading=+123.986
+cp10   (  +492.612,   -514.943)   heading=+123.986
+cp11   (  +431.837,   -508.768)   heading=+123.986
+cp12   (  +368.206,   -503.616)   heading=+131.017
+cp13   (  +305.081,   -489.198)   heading=+153.869
+cp14   (  +244.573,   -461.763)   heading=+181.994
+cp15   (  +179.858,   -430.131)   heading=+210.119
+cp16   (  +116.863,   -416.541)   heading=+238.244
+cp17   (   +54.989,   -423.480)   heading=+266.369
+cp18   (    -2.149,   -450.663)   heading=+294.494
+cp19   (   -49.634,   -465.080)   heading=+294.494
+cp20   (   -90.654,   -455.062)   heading=+294.494
+cp21   (  -127.313,   -428.564)   heading=+294.494
+cp22   (  -161.030,   -390.948)   heading=+294.494
+cp23   (  -192.764,   -345.834)   heading=+294.494
+
+# action  1: 7
+# action  2: 0
+# action  3: 0
+# action  4: 0
+# action  5: 1
+# action  6: 7
+# action  7: 7
+# action  8: 16
+# action  9: 16
+# action 10: 16
+# action 11: 6
+# action 12: 17
+# action 13: 11
+# action 14: 14
+# action 15: 14
+# action 16: 11
+# action 17: 14
+# action 18: 14
+# action 19: 9
+# action 20: 9
+# action 21: 9
+# action 22: 9
+# action 23: 9

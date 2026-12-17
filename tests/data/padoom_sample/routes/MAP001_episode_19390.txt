@@ -1,0 +1,61 @@
+# route MAP001_episode_19390 (seed 42, PADoom training data)
+spawn  (  +780.000,   -200.000)   heading=+341.704
+cp 1   (  +780.000,   -200.000)   heading=+341.702
+cp 2   (  +780.000,   -200.000)   heading=+341.702
+cp 3   (  +775.760,   -210.554)   heading=+334.671
+cp 4   (  +764.067,   -232.433)   heading=+311.819
+cp 5   (  +748.543,   -269.219)   heading=+283.694
+cp 6   (  +734.564,   -317.072)   heading=+255.569
+cp 7   (  +717.050,   -369.044)   heading=+227.444
+cp 8   (  +691.031,   -420.431)   heading=+227.444
+cp 9   (  +650.430,   -463.375)   heading=+227.444
+cp10   (  +605.714,   -485.599)   heading=+220.413
+cp11   (  +564.218,   -487.453)   heading=+220.413
+cp12   (  +514.150,   -484.709)   heading=+220.413
+cp13   (  +463.444,   -474.485)   heading=+220.413
+cp14   (  +407.164,   -463.594)   heading=+220.413
+cp15   (  +352.268,   -447.875)   heading=+220.413
+cp16   (  +293.162,   -433.277)   heading=+220.413
+cp17   (  +232.904,   -432.940)   heading=+220.413
+cp18   (  +176.347,   -447.429)   heading=+227.444
+cp19   (  +115.844,   -468.158)   heading=+250.296
+cp20   (   +55.312,   -485.443)   heading=+278.421
+cp21   (    +8.544,   -497.508)   heading=+250.296
+cp22   (   -34.246,   -504.601)   heading=+278.421
+cp23   (   -69.048,   -509.791)   heading=+250.296
+cp24   (   -92.522,   -513.292)   heading=+222.171
+cp25   (  -117.778,   -509.433)   heading=+250.296
+cp26   (  -140.242,   -504.392)   heading=+222.171
+cp27   (  -164.816,   -494.771)   heading=+250.296
+cp28   (  -198.065,   -484.799)   heading=+278.421
+cp29   (  -226.431,   -478.478)   heading=+250.296
+
+# action  1: 0
+# action  2: 0
+# action  3: 5
+# action  4: 5
+# action  5: 15
+# action  6: 12
+# action  7: 12
+# action  8: 10
+# action  9: 13
+# action 10: 5
+# action 11: 3
+# action 12: 13
+# action 13: 3
+# action 14: 13
+# action 15: 3
+# action 16: 13
+# action 17: 10
+# action 18: 11
+# action 19: 14
+# action 20: 4
+# action 21: 2
+# action 22: 4
+# action 23: 2
+# action 24: 2
+# action 25: 4
+# action 26: 2
+# action 27: 4
+# action 28: 4
+# action 29: 2

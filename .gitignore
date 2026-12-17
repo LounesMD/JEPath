@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.pytest_cache/
+.venv*/
+/checkpoints/*.pt
+/results/
+/runs/
+_vizdoom/
+_vizdoom.ini
+# benchmark files ship as archives (benchmark/archives/, scripts/benchmark_files.py)
+/benchmark/*/maps/
+/benchmark/*/masks/
+/benchmark/*/pairs/
+/benchmark/*/scenarios/

@@ -1,0 +1,61 @@
+# JEPath, the paper's method: the recipe of the PDoom checkpoint (checkpoints/jepath_pdoom.pt).
+# The scale of the motion head (stats.ego_motion.sigma) comes from the dataset's stats.json and is
+# stored in the checkpoint.
+method: jepath
+
+model:
+  encoder:                        # frozen DINOv2 ViT-S/14 with registers: CLS + 16 x 22 patches
+    name: timm/vit_small_patch14_reg4_dinov2.lvd142m
+    image_size: [224, 308]
+    pretrained: true
+  predictor:                      # causal AdaLN-Zero transformer, 114.2M parameters
+    width: 1024
+    depth: 6
+    heads: 8
+  num_actions: 19
+
+loss:                             # smooth-L1(next-frame tokens) + motion_weight x smooth-L1(motion)
+  smooth_l1_beta: 1.0
+  motion_weight: 1.0
+
+data:
+  regime: random_window           # one random 10-frame window per episode per epoch
+  clip_len: 10
+  frame_transform: imagenet_center_crop
+  frame_size: [224, 308]
+  val: {source: test, window_seed: 0}
+
+optim:
+  optimizer: adamw                # one group: weight decay on every trainable tensor
+  lr: 5.0e-4
+  betas: [0.9, 0.95]
+  eps: 1.0e-8
+  weight_decay: 0.05
+  grad_clip_norm: 1.0
+
+schedule:                         # in optimizer steps; the first update runs at learning rate 0
+  warmup_steps: 250
+  decay_start_step: 102825
+  decay_steps: 15000
+  final_factor: 0.01
+
+train:
+  accelerator: gpu
+  devices: 4                      # 1 device: the same effective batch through 4 accumulated steps
+  seed: 84925
+  precision: bf16-mixed
+  matmul_precision: high
+  total_steps: 116992             # the evaluated weights; the decay would reach its floor at 117825
+  batch_size: 64                  # effective batch = devices x per_device_batch_size x accumulation
+  per_device_batch_size: 16
+  num_workers: 4                  # per device
+  log_every_steps: 10
+  val_every_steps: 457            # one pass over the training episodes; a log, never a selector
+  val_every_epoch: false
+  val_reduction: clip             # mean over the validation clips
+  save_steps: [102825, 116992]    # end of the constant phase, the evaluated weights
+  resume_every_steps: 2285        # cadence of <out>/last.pt (resume after an interruption)
+
+planning:
+  context_frames: 4
+  cost: {position: 1.0}           # distance of the last imagined position to the goal

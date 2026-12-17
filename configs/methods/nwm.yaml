@@ -1,0 +1,65 @@
+# NWM baseline (Table 1): the Navigation World Model trained on PDoom, the recipe of the paper's
+# run. This file follows the co-authors' code where it differs from the paper's text: the planning
+# cost is LPIPS-AlexNet on decoded frames (not a latent distance), the planner samples 128
+# candidates and keeps 26 elites, and the sampler runs in float32 (the text does not say).
+method: nwm
+
+model:
+  size: CDiT-M/2                  # depth 12, width 512, 8 heads, patch 2: 86,945,824 parameters
+  image_size: 224                 # frames squashed to 224 x 224 (no crop)
+  context_frames: 4
+  num_actions: 19
+  time_unit: 128                  # one frame of elapsed time = 1 / 128 (the original's unit)
+  tokenizer:                      # frozen Stable Diffusion VAE: 224 x 224 -> 4 x 28 x 28
+    name: stabilityai/sd-vae-ft-ema
+    revision: f04b2c4b98319346dad8c65879f680b1997b204a
+    scale: 0.18215
+
+loss:                             # DDPM: noise MSE + variational bound of the learned variance
+  diffusion_steps: 1000
+  noise_schedule: linear
+
+data:
+  regime: sliding_windows         # every 5-frame window (4 context frames + the target)
+  clip_len: 5
+  frame_transform: unit_square_resize   # antialiased bilinear squash to 224 x 224, [-1, 1]
+  frame_size: [224, 224]
+  order_seed: null                # a fresh permutation of the windows every epoch
+
+optim:
+  optimizer: adamw                # one group, no weight decay
+  lr: 8.0e-5
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  weight_decay: 0.0
+  grad_clip_norm: 10.0
+  ema_decay: 0.9999               # weight average after every optimizer step; planned with
+
+schedule: null                    # constant learning rate, no warmup
+
+train:
+  accelerator: gpu
+  devices: 1                      # the paper's run: 8 GPUs x 16 windows; here 4 x 32 accumulated
+  seed: 0
+  precision: "32"                 # the method applies bfloat16 autocast itself, with torch's
+                                  # weight cache on, as the paper's run (the loop's turns it off)
+  matmul_precision: high          # TF32 matmuls, as the original trainer
+  total_steps: 117000
+  batch_size: 128                 # effective batch = devices x per_device_batch_size x accumulation
+  per_device_batch_size: 32
+  num_workers: 8
+  log_every_steps: 100
+  val_every_steps: 0              # no validation
+  val_every_epoch: false
+  val_reduction: clip
+  save_steps: [117000]
+  resume_every_steps: 2000
+
+planning:
+  context_frames: 4
+  cost: {image: 1.0}              # LPIPS-AlexNet between the last imagined frame and the goal frame
+  cem: {num_samples: 128, num_elites: 26, iterations: 5}
+  sampler:
+    denoise_steps: 25             # respaced ancestral DDPM steps per imagined frame, float32
+    compile: null                 # torch.compile mode of the denoiser; the paper's runs used
+                                  # reduce-overhead (compiled and eager samples differ slightly)
