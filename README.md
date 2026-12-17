@@ -8,7 +8,7 @@ Lounès Meddahi<sup>1,2</sup>, Elias Ramzi<sup>2</sup>, Yuan Yin<sup>2</sup>, Ol
 
 **[Paper](https://arxiv.org/abs/XXXX.XXXXX)** · **[Checkpoints](https://github.com/LounesMD/JEPath/releases/tag/v1.0)** · **[Set up (for your coding agent)](AGENTS.md)** · **[Citation](#citation)**
 
-![JEPath: observe, imagine candidate paths, execute the best, replan](assets/jepath_planning.gif)
+![Planning with JEPath: observe, imagine candidate paths, execute the best](assets/jepath_teaser.png)
 
 </div>
 
