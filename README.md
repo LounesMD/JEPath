@@ -6,7 +6,7 @@ Lounès Meddahi<sup>1,2</sup>, Elias Ramzi<sup>2</sup>, Yuan Yin<sup>2</sup>, Ol
 
 <sup>1</sup>Sorbonne Université, CNRS, ISIR &nbsp; <sup>2</sup>valeo.ai &nbsp; <sup>3</sup>Institut universitaire de France &nbsp; <sup>4</sup>ILLS, CNRS
 
-**[Paper](https://arxiv.org/abs/XXXX.XXXXX)** · **[Checkpoints](https://huggingface.co/XXXX/JEPath)** · **[Set up (for your coding agent)](AGENTS.md)** · **[Citation](#citation)**
+**[Paper](https://arxiv.org/abs/XXXX.XXXXX)** · **[Checkpoints](https://github.com/LounesMD/JEPath/releases/tag/v1.0)** · **[Set up (for your coding agent)](AGENTS.md)** · **[Citation](#citation)**
 
 ![JEPath: observe, imagine candidate paths, execute the best, replan](assets/jepath_planning.gif)
 

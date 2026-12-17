@@ -1,7 +1,7 @@
 # Checkpoints
 
 The trained weights behind the paper's results, one file per trained model. Download:
-[Hugging Face](https://huggingface.co/XXXX/JEPath).
+the [v1.0 release](https://github.com/LounesMD/JEPath/releases/tag/v1.0) of this repository.
 The `.pt` files are not stored in git; put them in this folder.
 
 A file is a plain `torch.save` of tensors and python containers, readable with

@@ -96,7 +96,7 @@ the datasets and the pairs.
 
 ## Checkpoints
 
-Download: [Hugging Face](https://huggingface.co/XXXX/JEPath). Put the files in `checkpoints/`.
+Download: the [v1.0 release](https://github.com/LounesMD/JEPath/releases/tag/v1.0) of this repository. Put the files in `checkpoints/`.
 `torch.hub.load("LounesMD/JEPath", "jepath_pdoom", weights="checkpoints/jepath_pdoom.pt")` loads a
 JEPath file without the scripts ([hubconf.py](hubconf.py)). Sizes, md5 sums, training steps and the
 appendix results of each file: [checkpoints/README.md](checkpoints/README.md).

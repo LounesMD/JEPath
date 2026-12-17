@@ -8,8 +8,8 @@
     model = torch.hub.load("LounesMD/JEPath", "jepath_pdoom", weights="checkpoints/jepath_pdoom.pt")
 
 Each returns the model in eval mode (``device="cpu"`` by default). Without ``weights``, the file
-is downloaded once into ``torch.hub.get_dir()/checkpoints`` and checked against the md5 sum of
-checkpoints/README.md. The frozen DINOv2 encoder comes from the Hugging Face Hub through timm.
+is downloaded once from the v1.0 GitHub release into ``torch.hub.get_dir()/checkpoints`` and
+checked against the md5 sum of checkpoints/README.md. The frozen DINOv2 encoder comes from the Hugging Face Hub through timm.
 """
 
 from __future__ import annotations
@@ -22,8 +22,8 @@ import torch
 
 dependencies = ["torch", "timm", "numpy", "einops", "omegaconf"]
 
-# Hugging Face repository that holds the .pt files; None until the checkpoints are uploaded.
-HF_REPO: Optional[str] = None
+# GitHub release that holds the .pt files.
+RELEASE_URL = "https://github.com/LounesMD/JEPath/releases/download/v1.0"
 
 # md5 sums of checkpoints/README.md
 _MD5 = {
@@ -47,13 +47,13 @@ def _checkpoint(name: str, weights: Optional[Union[str, Path]]) -> Path:
         return Path(weights)
     dst = Path(torch.hub.get_dir()) / "checkpoints" / name
     if not dst.exists():
-        if HF_REPO is None:
-            raise RuntimeError(
-                f"{name} is not on the Hugging Face Hub yet: pass weights=<path to {name}>"
-            )
         dst.parent.mkdir(parents=True, exist_ok=True)
-        url = f"https://huggingface.co/{HF_REPO}/resolve/main/{name}"
-        torch.hub.download_url_to_file(url, str(dst), progress=True)
+        try:
+            torch.hub.download_url_to_file(f"{RELEASE_URL}/{name}", str(dst), progress=True)
+        except Exception as err:
+            raise RuntimeError(
+                f"could not download {name} from {RELEASE_URL} ({err}): pass weights=<path to {name}>"
+            ) from err
     if _md5(dst) != _MD5[name]:
         raise RuntimeError(f"{dst} does not match the md5 sum of the release: delete it and retry")
     return dst
