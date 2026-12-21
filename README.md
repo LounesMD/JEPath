@@ -2,22 +2,82 @@
 
 # JEPath: a world model for first-person navigation
 
-Lounès Meddahi<sup>1,2</sup>, Elias Ramzi<sup>2</sup>, Yuan Yin<sup>2</sup>, Olivier Sigaud<sup>1</sup>, Nicolas Thome<sup>1,3,4</sup>
+[Lounès Meddahi](https://lounesmd.github.io/)<sup>1,2</sup>, [Elias Ramzi](https://elias-ramzi.github.io/)<sup>2</sup>, [Yuan Yin](https://yuan-yin.github.io/)<sup>2</sup>, [Olivier Sigaud](https://scholar.google.com/citations?user=elLfDv0AAAAJ)<sup>1</sup>, [Nicolas Thome](https://thome.isir.upmc.fr/)<sup>4,3,1</sup>
 
-<sup>1</sup>Sorbonne Université, CNRS, ISIR &nbsp; <sup>2</sup>valeo.ai &nbsp; <sup>3</sup>Institut universitaire de France &nbsp; <sup>4</sup>ILLS, CNRS
+<sup>1</sup>Sorbonne Université, CNRS, ISIR, Paris, France · <sup>2</sup>valeo.ai, Paris, France · <sup>3</sup>Institut universitaire de France · <sup>4</sup>ILLS, CNRS, Montreal, Canada
 
-**[Paper](https://arxiv.org/abs/XXXX.XXXXX)** · **[Checkpoints and datasets](https://github.com/LounesMD/JEPath/releases/tag/v1.0)** · **[Set up (for your coding agent)](AGENTS.md)** · **[Citation](#citation)**
+**ICLR 2027**
 
-![Planning with JEPath: observe, imagine candidate paths, execute the best](assets/jepath_teaser.png)
+*JEPath plans first-person navigation by chaining the ego-motions its world model predicts.*
+
+**[Paper](https://arxiv.org/abs/2612.29746)** · **[Project page](https://lounesmd.github.io/JEPath/)** · **[Checkpoints and datasets](https://github.com/LounesMD/JEPath/releases/tag/v1.0)** · **[Set up (for your coding agent)](AGENTS.md)** · **[Citation](#citation)**
+
+<img src="assets/jepath_comparison.gif" width="96%" alt="Four approaches side by side, drawn as diagrams. GCIQL and GCBC, two model-free policies: the current image goes through a trained CNN, its feature is joined with the goal (distance and bearing), and an MLP scores the 19 actions; the best one is the action taken, with no world model. DINO-WM prop: images, the absolute pose (x, y, theta) and the action go in; the pose is embedded and joined to every image token, and a causal ViT predicts the next latents of both the image and the pose. NWM: images and the action go in through a frozen SD-VAE, and a diffusion transformer generates the next frame by denoising it over 25 steps. JEPath: only images and the action go in, through a frozen DINOv2, and a causal ViT predicts the next latents and the ego-motion.">
 
 </div>
 
-*A real JEPath planning run on a training map. The first-person frames are the ones the planner
-saw; every arrow is an ego-motion the world model predicted for a candidate action sequence; the
-candidate that ends closest to the goal is executed, then the planner looks again. The top-down
-map is drawn for the reader: the planner never sees it.*
+**TL;DR** JEPath is a JEPA world model that predicts, from visual observations and actions only,
+both the next visual features and its own ego-motion. Because it predicts its own motion rather
+than an absolute position, it plans as well on maps it has never seen.
 
-JEPath plans first-person navigation by chaining the ego-motions its world model predicts.
+<details>
+<summary><b>Abstract</b></summary>
+
+JEPA world models combined with test-time trajectory optimization have recently achieved strong
+results on tasks conditioned on a single goal image. However, most of these results assume fully
+observable environments, and their adaptation to first-person navigation raises specific
+challenges. In this study, we introduce PADoom, a benchmark built on ViZDoom where the same
+environments and trajectories can be observed either from a fully observable top-down view or from
+a first-person view. We show that perceptual aliasing, where different locations produce nearly
+identical observations, requires combining visual and spatial information, and that the spatial
+signal must avoid absolute position encoding to generalize across maps. Based on these findings, we
+propose JEPath, a new JEPA world model that jointly predicts future visual features and ego-motion
+from observations and actions. Unlike models that predict absolute position, JEPath predicts motion
+and integrates it along candidate paths. The planner scores paths by distance to the goal rather
+than visual similarity, while still relying on vision to handle navigation-relevant scene structure
+such as obstacles. On PADoom, JEPath outperforms recent world models and goal-conditioned policies
+for first-person navigation. It also generalizes substantially better to unseen maps, where
+competing methods experience a pronounced performance drop. With the same recipe, JEPath also
+outperforms the world-model baselines in DMLab mazes and on long-horizon navigation in
+photorealistic ProcTHOR environments.
+
+</details>
+
+## How it works
+
+<div align="center">
+<img src="assets/jepath_method.png" width="96%" alt="Method figure in three stages. Observe: past first-person frames. Imagine: a frozen DINOv2 encoder and the JEPath predictor roll out one candidate action sequence, predicting the next visual features and the ego-motion at each step. Plan: the predicted ego-motions chain into one path per candidate, and the candidate whose path ends nearest the goal is executed.">
+</div>
+
+**1 · Training.** A frozen DINOv2 encodes each first-person frame. From the latest features and an
+action, a causal transformer predicts the next frame's features and the step's ego-motion: the
+motion of the agent in its own frame (forward, sideways, turn). It never reads a pose: the recorded
+poses only serve as targets for the motion.
+
+**2 · Planning.** A cross-entropy-method (CEM) planner samples 150 sequences of 10 actions, and the
+model rolls each one out. Chaining a sequence's predicted ego-motions from the current pose gives a
+path, scored by the distance from its end to the goal. CEM refits on the best candidates, executes
+the best plan, observes and replans every 10 actions.
+
+The [project page](https://lounesmd.github.io/JEPath/#method) adds the model figure: what is
+trained, from what, and against which targets.
+
+The benchmark is **PADoom**: 100 Doom maps in ViZDoom, 50 for training and 50 never seen, where
+the same episodes are seen from the first person (**PDoom**) or from a fully observable top-down
+view (**ADoom**). The repository also covers DeepMind Lab mazes and ProcTHOR houses, and every
+baseline of the tables below.
+
+## Planning examples
+
+<div align="center">
+<a href="https://lounesmd.github.io/JEPath/#runs"><img src="assets/jepath_runs.jpg" width="96%" alt="Two real JEPath runs on a PADoom map, seen from above, from the same start pressed against a wall to two goals behind it. A bundle of light imagined paths fans out from the agent; its true path so far is drawn in black, and each goal is a red circle. Each panel has a small first-person view."></a>
+</div>
+
+Two real JEPath runs from the same start, pressed against a wall, to two goals behind it: JEPath
+goes round the wall and reaches both. Light: the paths JEPath imagines at each CEM round that stay
+in free space; black: the true path; red: the goal and its 25-unit success radius; inset: the
+first-person view. The [project page](https://lounesmd.github.io/JEPath/#runs) plays these runs,
+and [two more in ProcTHOR houses](https://lounesmd.github.io/JEPath/#env-procthor).
 
 ## Results
 
@@ -48,19 +108,6 @@ behind each row.
 | NWM | 16.6 | 10.4 | 18.0 | 10.6 |
 | RAE-NWM | 19.4 | 12.8 | 8.8 | 5.7 |
 | **JEPath** | **89.7 ± 0.3** | **63.5 ± 0.6** | **79.4 ± 1.6** | **55.5 ± 0.8** |
-
-## How it works
-
-JEPath is a JEPA world model. A frozen DINOv2 encodes each first-person frame; a transformer
-predicts, for an action, the features of the next frame and the motion of the agent in its own
-frame (forward, sideways, turn). To reach a goal position, a cross-entropy-method planner imagines
-150 sequences of 10 actions, chains each sequence's predicted motions from the current pose into a
-path, executes the sequence whose path ends closest to the goal, and replans every 10 actions.
-
-The benchmark is **PADoom**: 100 Doom maps in ViZDoom, 50 for training and 50 never seen, where
-the same episodes are seen from the first person (**PDoom**) or from a fully observable top-down
-view (**ADoom**). The repository also covers DeepMind Lab mazes and ProcTHOR houses, and every
-baseline of the table above.
 
 ## Try it
 
@@ -112,11 +159,12 @@ out.poses   # (150, 11, 3): the imagined (x, y, yaw) of each candidate, out.pose
 ## Citation
 
 ```bibtex
-@article{meddahi2026jepath,
-  title   = {{JEPath}: a world model for first-person navigation},
-  author  = {Meddahi, Lou{\`e}s and Ramzi, Elias and Yin, Yuan and Sigaud, Olivier and Thome, Nicolas},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
-  year    = {2026}
+@inproceedings{meddahi2027jepath,
+  title     = {{JEPath}: a world model for first-person navigation},
+  author    = {Meddahi, Loun{\`e}s and Ramzi, Elias and Yin, Yuan and Sigaud, Olivier and Thome, Nicolas},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2612.29746}
 }
 ```
 

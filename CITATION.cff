@@ -15,8 +15,9 @@ authors:
     given-names: "Nicolas"
 license: MIT
 repository-code: "https://github.com/LounesMD/JEPath"
+url: "https://lounesmd.github.io/JEPath/"
 preferred-citation:
-  type: article
+  type: conference-paper
   title: "JEPath: a world model for first-person navigation"
   authors:
     - family-names: "Meddahi"
@@ -29,5 +30,8 @@ preferred-citation:
       given-names: "Olivier"
     - family-names: "Thome"
       given-names: "Nicolas"
-  journal: "arXiv preprint arXiv:XXXX.XXXXX"
-  year: 2026
+  collection-title: "International Conference on Learning Representations (ICLR)"
+  conference:
+    name: "International Conference on Learning Representations (ICLR)"
+  year: 2027
+  url: "https://arxiv.org/abs/2612.29746"
