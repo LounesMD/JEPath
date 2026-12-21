@@ -53,6 +53,8 @@ from jepath.data.spec import DataSpec
 from jepath.data.transforms import area_downsample, make_frame_transform
 
 log = logging.getLogger(__name__)
+#: Frames downsampled at a time when the policies' frame cache is built.
+_DOWNSAMPLE_CHUNK = 32
 
 #: Parquet columns read by the index: the action index and the pose ``(x, y, yaw in degrees)``.
 ACTION_COLUMN = "action"
@@ -500,9 +502,15 @@ class EpisodeDataset(Dataset):
             frames = np.empty((int(ep_start[-1]), *size, 3), dtype=np.uint8)
 
             def fill(k: int) -> None:
-                episode, m = self.episodes[k], int(records[k])
-                small = area_downsample(self.decode(episode, range(m)), size)
-                frames[ep_start[k] : ep_start[k + 1]] = rearrange(small, "t c h w -> t h w c")
+                episode, m, start = self.episodes[k], int(records[k]), int(ep_start[k])
+                video = self.decode(episode, range(m))
+                # By chunks: the downsample widens to int32, and a whole episode per thread
+                # would take ~8 GB of host memory with 32 threads (the result is the same).
+                for i in range(0, m, _DOWNSAMPLE_CHUNK):
+                    small = area_downsample(video[i : i + _DOWNSAMPLE_CHUNK], size)
+                    frames[start + i : start + i + len(small)] = rearrange(
+                        small, "t c h w -> t h w c"
+                    )
 
             log.info("decoding %d frames of %d episodes", ep_start[-1], len(stems))
             with ThreadPoolExecutor(max(1, workers)) as pool:
