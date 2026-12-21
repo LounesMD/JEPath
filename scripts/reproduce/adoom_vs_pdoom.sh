@@ -11,6 +11,8 @@
 # cells and writes them to results/scores/adoom_vs_pdoom/.
 #
 # Optional environment variables, to run a slice:
+#   CHECKPOINTS  folder holding the .pt files (default: checkpoints/ of the repository), e.g.
+#             the retrained models of AGENTS.md
 #   ROWS      rows (default: dino_wm dino_wm_prop ts jepath)
 #   VIEWS     views (default: adoom pdoom)
 #   SEEDS     planner seeds (default: 42 43 44)
@@ -24,6 +26,7 @@
 set -euo pipefail
 
 repo=$(cd "$(dirname "$0")/../.." && pwd)
+ckpts=${CHECKPOINTS:-$repo/checkpoints}  # folder of the .pt files
 ROWS=${ROWS:-"dino_wm dino_wm_prop ts jepath"}
 VIEWS=${VIEWS:-"adoom pdoom"}
 SEEDS=${SEEDS:-"42 43 44"}
@@ -34,7 +37,7 @@ partial=()
 if [ ${#slice[@]} -gt 0 ]; then partial=(--allow-missing); fi
 
 plan() {  # plan <row> <view> <seed>
-  local ckpt=$repo/checkpoints args
+  local ckpt=$ckpts args
   case $1 in
     dino_wm_prop) args=(--checkpoint "$ckpt/dino_wm_$2.pt" --planning dino_wm_prop) ;;
     jepath | dino_wm | ts) args=(--checkpoint "$ckpt/$1_$2.pt") ;;

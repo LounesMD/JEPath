@@ -18,6 +18,8 @@
 # not recorded: score.py --ddof 0 gives the latter.
 #
 # Optional environment variables, to run a slice:
+#   CHECKPOINTS  folder holding the .pt files (default: checkpoints/ of the repository), e.g.
+#             the retrained models of AGENTS.md
 #   SETS      pair sets (default: normal hard)
 #   SEEDS     planner seeds (default: 42 43 44)
 #   MAPS      mazes, e.g. dmu9x9_01 (default: every maze of the set)
@@ -29,6 +31,7 @@
 set -euo pipefail
 
 repo=$(cd "$(dirname "$0")/../.." && pwd)
+ckpts=${CHECKPOINTS:-$repo/checkpoints}  # folder of the .pt files
 SETS=${SETS:-"normal hard"}
 SEEDS=${SEEDS:-"42 43 44"}
 pair=()
@@ -42,7 +45,7 @@ for set in $SETS; do
   for seed in $SEEDS; do
     for maze in $mazes; do
       env -u LD_LIBRARY_PATH python "$repo/eval_planning.py" \
-        --checkpoint "$repo/checkpoints/jepath_dmlab.pt" --benchmark dmlab --pairs "$set" \
+        --checkpoint "$ckpts/jepath_dmlab.pt" --benchmark dmlab --pairs "$set" \
         --seed "$seed" "${pair[@]}" --maps "$maze"
     done
     runs+=("results/jepath/dmlab/$set/seed$seed")

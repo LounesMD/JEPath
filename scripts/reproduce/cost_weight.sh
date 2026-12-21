@@ -14,6 +14,8 @@
 # runs.
 #
 # Optional environment variables, to run a slice:
+#   CHECKPOINTS  folder holding the .pt files (default: checkpoints/ of the repository), e.g.
+#             the retrained models of AGENTS.md
 #   SEEDS     planner seeds (default: 42 43 44)
 #   MAPS      maps of the seen set, e.g. MAP001
 #   PAIR_IDX  one pair of each map (with a single map in MAPS)
@@ -24,6 +26,7 @@
 set -euo pipefail
 
 repo=$(cd "$(dirname "$0")/../.." && pwd)
+ckpts=${CHECKPOINTS:-$repo/checkpoints}  # folder of the .pt files
 SEEDS=${SEEDS:-"42 43 44"}
 OMEGAS="0 0.0008 0.002 0.007 0.1 1"
 slice=()  # passed last: --maps takes a list
@@ -42,7 +45,7 @@ for omega in $OMEGAS; do
     cost=()
   fi
   for seed in $SEEDS; do
-    python "$repo/eval_planning.py" --checkpoint "$repo/checkpoints/jepath_pdoom.pt" \
+    python "$repo/eval_planning.py" --checkpoint "$ckpts/jepath_pdoom.pt" \
       --benchmark padoom --pairs seen_hard --seed "$seed" "${cost[@]}" "${slice[@]}"
     runs+=("results/$row/pdoom/seen_hard/seed$seed")
   done

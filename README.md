@@ -6,7 +6,7 @@ Lounès Meddahi<sup>1,2</sup>, Elias Ramzi<sup>2</sup>, Yuan Yin<sup>2</sup>, Ol
 
 <sup>1</sup>Sorbonne Université, CNRS, ISIR &nbsp; <sup>2</sup>valeo.ai &nbsp; <sup>3</sup>Institut universitaire de France &nbsp; <sup>4</sup>ILLS, CNRS
 
-**[Paper](https://arxiv.org/abs/XXXX.XXXXX)** · **[Checkpoints](https://github.com/LounesMD/JEPath/releases/tag/v1.0)** · **[Set up (for your coding agent)](AGENTS.md)** · **[Citation](#citation)**
+**[Paper](https://arxiv.org/abs/XXXX.XXXXX)** · **[Checkpoints and datasets](https://github.com/LounesMD/JEPath/releases/tag/v1.0)** · **[Set up (for your coding agent)](AGENTS.md)** · **[Citation](#citation)**
 
 ![Planning with JEPath: observe, imagine candidate paths, execute the best](assets/jepath_teaser.png)
 
@@ -70,7 +70,8 @@ Tell your coding agent:
 
 It follows [AGENTS.md](AGENTS.md): environment, benchmark files, checkpoints, and a four-command
 check that plans one episode with the released model. You need Linux, Python 3.11 and an NVIDIA
-GPU (planning with the paper's settings was measured at about 38 GiB on one H100).
+GPU (planning with the paper's settings was measured at about 38 GiB on one H100; a 40 GB
+A100 works with one allocator setting, [AGENTS.md](AGENTS.md#gpu-memory)).
 
 By hand, the same thing starts with:
 
@@ -78,6 +79,8 @@ By hand, the same thing starts with:
 git clone https://github.com/LounesMD/JEPath && cd JEPath
 conda env create -f environment.yml && conda activate jepath
 python scripts/benchmark_files.py unpack
+python scripts/download.py checkpoints            # 2.8 GB, verified
+python scripts/download.py dataset padoom --root /data/PADoom   # for training: 23.4 GB
 ```
 
 ## Use the world model
@@ -100,8 +103,8 @@ out.poses   # (150, 11, 3): the imagined (x, y, yaw) of each candidate, out.pose
 
 | Page | What it covers |
 |---|---|
-| [AGENTS.md](AGENTS.md) | Install, quickstart, datasets, checkpoints, training, the script behind each paper result, reproducibility notes |
-| [docs/DATA.md](docs/DATA.md) | Dataset layout, and the commands that regenerate the datasets and the evaluation pairs |
+| [AGENTS.md](AGENTS.md) | Install, quickstart, downloads (datasets, checkpoints), full reproduction (evaluate, retrain, evaluate the retrained models), the script behind each paper result, reproducibility notes |
+| [docs/DATA.md](docs/DATA.md) | Dataset layout, download, and the commands that regenerate the datasets and the evaluation pairs |
 | [docs/TRAINING.md](docs/TRAINING.md) | Every training recipe, its cost, and what was checked against the paper's runs |
 | [checkpoints/README.md](checkpoints/README.md) | Each released file: size, md5, training step, the results it backs |
 | [docs/DMLAB.md](docs/DMLAB.md), [docs/PROCTHOR.md](docs/PROCTHOR.md) | Installing DeepMind Lab and AI2-THOR |

@@ -16,6 +16,8 @@
 # compared with it on success rates (docs/PROCTHOR.md).
 #
 # Optional environment variables, to run a slice:
+#   CHECKPOINTS  folder holding the .pt files (default: checkpoints/ of the repository), e.g.
+#             the retrained models of AGENTS.md
 #   ROWS      rows (default: dino_wm_prop jepath)
 #   SETS      pair sets (default: medium_length long_horizon)
 #   SEEDS     planner seeds (default: 42)
@@ -30,6 +32,7 @@
 set -euo pipefail
 
 repo=$(cd "$(dirname "$0")/../.." && pwd)
+ckpts=${CHECKPOINTS:-$repo/checkpoints}  # folder of the .pt files
 ROWS=${ROWS:-"dino_wm_prop jepath"}
 SETS=${SETS:-"medium_length long_horizon"}
 SEEDS=${SEEDS:-42}
@@ -40,7 +43,7 @@ partial=()
 if [ ${#slice[@]} -gt 0 ]; then partial=(--allow-missing); fi
 
 plan() {  # plan <row> <pair set> <seed>
-  local ckpt=$repo/checkpoints args
+  local ckpt=$ckpts args
   case $1 in
     jepath) args=(--checkpoint "$ckpt/jepath_procthor.pt") ;;
     dino_wm_prop) args=(--checkpoint "$ckpt/dino_wm_procthor.pt" --planning dino_wm_prop) ;;

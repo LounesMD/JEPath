@@ -1,7 +1,9 @@
 # Datasets and evaluation pairs
 
 This page describes the training datasets of the paper (PADoom, DMLab, ProcTHOR), how to
-regenerate them from the shipped maps with `scripts/collect_dataset.py` and
+download them (`python scripts/download.py dataset <padoom|dmlab|procthor> --root <folder>`: the
+recorded files, from the v1.0 release, AGENTS.md section Datasets), how to regenerate them from
+the shipped maps with `scripts/collect_dataset.py` and
 `scripts/render_adoom.py`, and how the evaluation pairs of `benchmark/*/pairs/` were built
 (`scripts/build_eval_pairs.py`). The collector itself is `jepath/data/collect.py`.
 

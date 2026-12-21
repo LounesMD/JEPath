@@ -6,11 +6,17 @@
 #
 # For every pair set, row and seed, eval_planning.py writes results/<row>/pdoom/<set>/seed<seed>/
 # under the current folder (a rerun resumes it); then scripts/score.py prints each pair set's
-# cells and writes them to results/scores/planning/. The NWM and RAE-NWM rows are not run: their
-# weights are not released.
+# cells and writes them to results/scores/planning/. The NWM and RAE-NWM rows are not run by
+# default: their weights are not released. Retrained (AGENTS.md), they run with
+# ROWS="nwm rae_nwm" SEEDS=42 and nwm_pdoom.pt / rae_nwm_pdoom.pt in CHECKPOINTS (the paper ran
+# them with one seed).
 #
 # Optional environment variables, to run a slice:
-#   ROWS      rows (default: jepath jepa_wm dino_wm dino_wm_prop gciql blind_gciql gcbc)
+#   CHECKPOINTS  folder holding the .pt files (default: checkpoints/ of the repository), e.g.
+#             the retrained models of AGENTS.md
+#   ROWS      rows (default: jepath jepa_wm dino_wm dino_wm_prop gciql blind_gciql gcbc; also
+#             nwm, rae_nwm). blind_gciql reads blind_gciql_pdoom_s<seed>.pt, or when that file is
+#             absent (a retrained GCIQL) gciql_pdoom_s<seed>.pt with options.black_frames=true
 #   SETS      pair sets (default: seen_normal seen_hard unseen_normal unseen_hard)
 #   SEEDS     planner seeds; for the policies, the training seeds of the checkpoints
 #             (default: 42 43 44)
@@ -27,6 +33,7 @@
 set -euo pipefail
 
 repo=$(cd "$(dirname "$0")/../.." && pwd)
+ckpts=${CHECKPOINTS:-$repo/checkpoints}  # folder of the .pt files
 ROWS=${ROWS:-"jepath jepa_wm dino_wm dino_wm_prop gciql blind_gciql gcbc"}
 SETS=${SETS:-"seen_normal seen_hard unseen_normal unseen_hard"}
 SEEDS=${SEEDS:-"42 43 44"}
@@ -37,14 +44,21 @@ partial=()
 if [ ${#slice[@]} -gt 0 ]; then partial=(--allow-missing); fi
 
 plan() {  # plan <row> <pair set> <seed>
-  local ckpt=$repo/checkpoints args
+  local ckpt=$ckpts args
   case $1 in
     jepath) args=(--checkpoint "$ckpt/jepath_pdoom.pt" --seed "$3") ;;
     jepa_wm) args=(--checkpoint "$ckpt/jepa_wm_pdoom.pt" --seed "$3") ;;
     dino_wm) args=(--checkpoint "$ckpt/dino_wm_pdoom.pt" --seed "$3") ;;
     dino_wm_prop)
       args=(--checkpoint "$ckpt/dino_wm_pdoom.pt" --planning dino_wm_prop --seed "$3") ;;
-    gciql | blind_gciql | gcbc) args=(--checkpoint "$ckpt/$1_pdoom_s$3.pt") ;;
+    nwm | rae_nwm) args=(--checkpoint "$ckpt/$1_pdoom.pt" --seed "$3") ;;
+    blind_gciql)
+      if [ -e "$ckpt/blind_gciql_pdoom_s$3.pt" ]; then
+        args=(--checkpoint "$ckpt/blind_gciql_pdoom_s$3.pt")
+      else  # a retrained GCIQL run: the same network shown black frames
+        args=(--checkpoint "$ckpt/gciql_pdoom_s$3.pt" options.black_frames=true)
+      fi ;;
+    gciql | gcbc) args=(--checkpoint "$ckpt/$1_pdoom_s$3.pt") ;;
     *) echo "unknown row: $1" >&2; exit 2 ;;
   esac
   python "$repo/eval_planning.py" "${args[@]}" --benchmark padoom --pairs "$2" "${slice[@]}"

@@ -11,6 +11,8 @@
 # scripts/score.py prints the four rows and writes them to results/scores/pose_noise/.
 #
 # Optional environment variables, to run a slice:
+#   CHECKPOINTS  folder holding the .pt files (default: checkpoints/ of the repository), e.g.
+#             the retrained models of AGENTS.md
 #   SEEDS     planner seeds (default: 42 43 44)
 #   MAPS      maps of the seen set, e.g. MAP001
 #   PAIR_IDX  one pair of each map (with a single map in MAPS)
@@ -21,6 +23,7 @@
 set -euo pipefail
 
 repo=$(cd "$(dirname "$0")/../.." && pwd)
+ckpts=${CHECKPOINTS:-$repo/checkpoints}  # folder of the .pt files
 SEEDS=${SEEDS:-"42 43 44"}
 LEVELS="0:0 10:5 25:10 50:20"  # position std : heading std
 slice=()  # passed last: --maps takes a list
@@ -40,7 +43,7 @@ for level in $LEVELS; do
     noise=()
   fi
   for seed in $SEEDS; do
-    python "$repo/eval_planning.py" --checkpoint "$repo/checkpoints/jepath_pdoom.pt" \
+    python "$repo/eval_planning.py" --checkpoint "$ckpts/jepath_pdoom.pt" \
       --benchmark padoom --pairs seen_hard --seed "$seed" "${noise[@]}" "${slice[@]}"
     runs+=("results/$row/pdoom/seen_hard/seed$seed")
   done

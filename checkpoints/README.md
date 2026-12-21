@@ -2,7 +2,8 @@
 
 The trained weights behind the paper's results, one file per trained model. Download:
 the [v1.0 release](https://github.com/LounesMD/JEPath/releases/tag/v1.0) of this repository.
-The `.pt` files are not stored in git; put them in this folder.
+The `.pt` files are not stored in git: `python scripts/download.py checkpoints` puts them in this
+folder and checks them against the SHA-256 of `scripts/release_assets.tsv`.
 
 A file is a plain `torch.save` of tensors and python containers, readable with
 `torch.load(path, weights_only=True)`. `jepath.methods.load_method(path)` rebuilds the model, and

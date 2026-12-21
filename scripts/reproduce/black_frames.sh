@@ -11,6 +11,8 @@
 # them to results/scores/black_frames/.
 #
 # Optional environment variables, to run a slice:
+#   CHECKPOINTS  folder holding the .pt files (default: checkpoints/ of the repository), e.g.
+#             the retrained models of AGENTS.md
 #   SETS      pair sets (default: seen_hard)
 #   SEEDS     planner seeds (default: 42 43 44)
 #   MAPS      maps, e.g. MAP001
@@ -22,6 +24,7 @@
 set -euo pipefail
 
 repo=$(cd "$(dirname "$0")/../.." && pwd)
+ckpts=${CHECKPOINTS:-$repo/checkpoints}  # folder of the .pt files
 SETS=${SETS:-seen_hard}
 SEEDS=${SEEDS:-"42 43 44"}
 slice=()  # passed last: --maps takes a list
@@ -33,7 +36,7 @@ if [ ${#slice[@]} -gt 0 ]; then partial=(--allow-missing); fi
 runs=()
 for set in $SETS; do
   for seed in $SEEDS; do
-    python "$repo/eval_planning.py" --checkpoint "$repo/checkpoints/jepath_pdoom.pt" \
+    python "$repo/eval_planning.py" --checkpoint "$ckpts/jepath_pdoom.pt" \
       --benchmark padoom --pairs "$set" --seed "$seed" options.black_frames=true "${slice[@]}"
     runs+=("results/blind_jepath/pdoom/$set/seed$seed")
   done

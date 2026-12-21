@@ -11,6 +11,8 @@
 # on what else runs on it.
 #
 # Optional environment variables:
+#   CHECKPOINTS  folder holding the .pt files (default: checkpoints/ of the repository), e.g.
+#             the retrained models of AGENTS.md
 #   ROWS      rows (default: dino_wm dino_wm_prop ts jepa_wm jepath)
 #   PAIR_IDX  one pair only (5 plans timed): a quick check
 #
@@ -19,6 +21,7 @@
 set -euo pipefail
 
 repo=$(cd "$(dirname "$0")/../.." && pwd)
+ckpts=${CHECKPOINTS:-$repo/checkpoints}  # folder of the .pt files
 ROWS=${ROWS:-"dino_wm dino_wm_prop ts jepa_wm jepath"}
 one=()
 if [ -n "${PAIR_IDX:-}" ]; then one=(--pair-idx "$PAIR_IDX"); fi
@@ -30,7 +33,7 @@ for row in $ROWS; do
     echo "$out exists: remove it to time $row again" >&2
     exit 1
   fi
-  ckpt=$repo/checkpoints
+  ckpt=$ckpts
   case $row in
     jepath | jepa_wm | dino_wm) args=(--checkpoint "$ckpt/${row}_pdoom.pt") ;;
     dino_wm_prop) args=(--checkpoint "$ckpt/dino_wm_pdoom.pt" --planning dino_wm_prop) ;;
