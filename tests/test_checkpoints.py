@@ -54,7 +54,7 @@ def run_config(recipe: str, dataset: str, seed: int | None) -> dict:
 def test_the_readme_lists_every_file_once() -> None:
     rows = readme_rows()
     files = [row[0] for row in rows]
-    assert len(rows) == 19 and len(set(files)) == len(files)
+    assert len(rows) == 20 and len(set(files)) == len(files)
     assert all(len(row) == 4 and len(row[2]) == 32 for row in rows)
     present = sorted(path.name for path in ROOT.glob("*.pt"))
     assert not present or present == sorted(files)

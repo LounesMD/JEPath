@@ -1,6 +1,6 @@
 """Download the released checkpoints and datasets from the GitHub release of this repository.
 
-    python scripts/download.py checkpoints                        # the 19 .pt files -> checkpoints/
+    python scripts/download.py checkpoints                        # the 20 .pt files -> checkpoints/
     python scripts/download.py checkpoints jepath_pdoom           # one file
     python scripts/download.py dataset padoom --root /data/PADoom # 22.5 GB first person + 0.93 GB top-down
     python scripts/download.py dataset padoom --root /data/PADoom --views perspective --splits test
@@ -208,7 +208,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--source", default=RELEASE_URL, help="release URL, mirror or folder")
     commands = parser.add_subparsers(dest="command", required=True)
     ckpt = commands.add_parser("checkpoints", help="download checkpoints into checkpoints/")
-    ckpt.add_argument("names", nargs="*", help="e.g. jepath_pdoom (default: all 19)")
+    ckpt.add_argument("names", nargs="*", help="e.g. jepath_pdoom (default: all 20)")
     ckpt.add_argument("--out", type=Path, default=REPO_ROOT / "checkpoints")
     data = commands.add_parser("dataset", help="download and extract a dataset")
     data.add_argument("dataset", choices=DATASETS)

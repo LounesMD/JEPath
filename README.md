@@ -79,7 +79,7 @@ By hand, the same thing starts with:
 git clone https://github.com/LounesMD/JEPath && cd JEPath
 conda env create -f environment.yml && conda activate jepath
 python scripts/benchmark_files.py unpack
-python scripts/download.py checkpoints            # 2.8 GB, verified
+python scripts/download.py checkpoints            # 3.2 GB, verified
 python scripts/download.py dataset padoom --root /data/PADoom   # for training: 23.4 GB
 ```
 

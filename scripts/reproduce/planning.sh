@@ -7,9 +7,9 @@
 # For every pair set, row and seed, eval_planning.py writes results/<row>/pdoom/<set>/seed<seed>/
 # under the current folder (a rerun resumes it); then scripts/score.py prints each pair set's
 # cells and writes them to results/scores/planning/. The NWM and RAE-NWM rows are not run by
-# default: their weights are not released. Retrained (AGENTS.md), they run with
-# ROWS="nwm rae_nwm" SEEDS=42 and nwm_pdoom.pt / rae_nwm_pdoom.pt in CHECKPOINTS (the paper ran
-# them with one seed).
+# default: the paper ran them with one planner seed. ROWS=nwm SEEDS=42 runs the released NWM;
+# RAE-NWM is not released: retrained (AGENTS.md), it runs with ROWS=rae_nwm SEEDS=42 and
+# rae_nwm_pdoom.pt in CHECKPOINTS.
 #
 # Optional environment variables, to run a slice:
 #   CHECKPOINTS  folder holding the .pt files (default: checkpoints/ of the repository), e.g.

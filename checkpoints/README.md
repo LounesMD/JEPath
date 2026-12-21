@@ -19,6 +19,7 @@ A file is a plain `torch.save` of tensors and python containers, readable with
 | `dino_wm_pdoom.pt` | 80.5 MB | `30fd79d7118947e86fd42b0bad74b2cc` | 234,000 |
 | `dino_wm_adoom.pt` | 80.5 MB | `9d2366c6934a978e9cf7fea464ce3ee4` | 234,000 |
 | `dino_wm_procthor.pt` | 80.5 MB | `b5602411678731a96f8b3bded971fd19` | 234,000 |
+| `nwm_pdoom.pt` | 347.9 MB | `796816c92fe8d1e04d2a775fd0ca1cc5` | 117,000 |
 | `ts_pdoom.pt` | 12.9 MB | `48414f9d5128a49409e88b9fb7861972` | 234,001 |
 | `ts_adoom.pt` | 12.9 MB | `23c9ab90e7660ab1fb62bc8da448d1f1` | 234,000 |
 | `gciql_pdoom_s42.pt` | 38.0 MB | `5da6036cfc7baa1d83b464dcfc628162` | 60,000 |
@@ -51,6 +52,7 @@ figures):
 * `dino_wm_adoom.pt`, DINO-WM and DINO-WM_prop on ADoom: PADoom evaluation (ADoom); appendix:
   Re-rendering the ADoom agent (DINO-WM_prop, red dot).
 * `dino_wm_procthor.pt`, DINO-WM_prop on ProcTHOR: ProcTHOR evaluation.
+* `nwm_pdoom.pt`, NWM on PDoom: Planning (one planner seed, 42).
 * `ts_pdoom.pt`, TS on PDoom: PADoom evaluation (PDoom); appendix: Planning time.
 * `ts_adoom.pt`, TS on ADoom: PADoom evaluation (ADoom).
 * `gciql_pdoom_s*.pt`, `blind_gciql_pdoom_s*.pt`, `gcbc_pdoom_s*.pt`: GCIQL, Blind-GCIQL and GCBC
@@ -61,6 +63,10 @@ How they were obtained:
 * Converted from the checkpoints of the paper's training runs (the original DINO-WM and Temporal
   Straightening code for those rows). Every trained tensor is bit-equal to its source; the
   source file's md5 and epoch are stored under `source`.
+* NWM: converted from the paper's run of the co-authors' code (CDiT-M/2, one action per step,
+  global batch 128, 117,000 steps). Only the EMA weights are stored, the ones it plans with; the
+  frozen Stable Diffusion VAE (`stabilityai/sd-vae-ft-ema`) is rebuilt from the Hugging Face Hub
+  and checked against `frozen` like the encoders below.
 * The frozen DINOv2 encoder is not stored. `load_method` rebuilds it from the public timm weights
   (`timm/vit_small_patch14_reg4_dinov2.lvd142m` for JEPath and JEPA-WM_prop,
   `vit_small_patch14_dinov2.lvd142m` for DINO-WM and TS) and refuses it when its fingerprint
@@ -83,5 +89,8 @@ Notes:
   recipe's `train.total_steps` (116,992).
 * The option that re-reads the true pose during planning (Reading the true pose less often) is
   not part of this release.
-* Not included: the DMLab models of DINO-WM_prop, TS and JEPA-WM_prop, the ProcTHOR model of
-  JEPA-WM_prop, JEPath_small, the two re-rendered ADoom DINO-WM_prop models, NWM and RAE-NWM.
+* NWM: planning decodes the 128 candidates of a CEM iteration in one batch, which does not fit
+  on a 40 GB GPU (measured on an A100 40 GB).
+* Not included: RAE-NWM, the DMLab models of DINO-WM_prop, TS and JEPA-WM_prop and the ProcTHOR
+  model of JEPA-WM_prop (their weights were not kept after the paper's runs: retrain them, see
+  AGENTS.md), JEPath_small and the two re-rendered ADoom DINO-WM_prop models.

@@ -19,7 +19,7 @@ wants every detail. [README.md](README.md) is the overview for people. `CLAUDE.m
 
 Ask the user before starting anything that costs GPU hours: the scripts of section Reproduce the
 paper take from minutes to hundreds of GPU-hours, the trainings of section Full reproduction
-from minutes to two GPU-days each, and their cost is listed. Downloads are 2.8 GB (checkpoints) and
+from minutes to two GPU-days each, and their cost is listed. Downloads are 3.2 GB (checkpoints) and
 41 GB (the three datasets): ask before those too when disk or bandwidth may be short.
 
 ## Install
@@ -141,7 +141,7 @@ the datasets and the pairs from the maps.
 ## Checkpoints
 
 ```bash
-python scripts/download.py checkpoints                 # the 19 files below into checkpoints/ (2.8 GB)
+python scripts/download.py checkpoints                 # the 20 files below into checkpoints/ (3.2 GB)
 python scripts/download.py checkpoints jepath_pdoom    # one of them
 ```
 
@@ -164,13 +164,15 @@ the appendix results of each file: [checkpoints/README.md](checkpoints/README.md
 | `dino_wm_adoom.pt` | DINO-WM and DINO-WM_prop, ADoom | PADoom evaluation |
 | `dino_wm_procthor.pt` | DINO-WM_prop, ProcTHOR | ProcTHOR evaluation |
 | `ts_pdoom.pt`, `ts_adoom.pt` | TS, PDoom and ADoom | PADoom evaluation; time (PDoom) |
+| `nwm_pdoom.pt` | NWM, PDoom | Planning (one planner seed) |
 | `gciql_pdoom_s{42,43,44}.pt` | GCIQL, PDoom, one per training seed | Planning |
 | `blind_gciql_pdoom_s{42,43,44}.pt` | Blind-GCIQL, PDoom | Planning |
 | `gcbc_pdoom_s{42,43,44}.pt` | GCBC, PDoom | Planning |
 
 One DINO-WM file gives two rows: DINO-WM as is, DINO-WM_prop with `eval_planning.py --planning
-dino_wm_prop` (the pose term added to the cost). Not released: NWM, RAE-NWM (retrain them:
-section Full reproduction), JEPath_small, the DMLab baselines and the ProcTHOR JEPA-WM_prop.
+dino_wm_prop` (the pose term added to the cost). Not released, because their weights were not
+kept after the paper's runs: RAE-NWM, the DMLab baselines and the ProcTHOR JEPA-WM_prop (RAE-NWM
+can be retrained: section Full reproduction). JEPath_small is not released either.
 
 ## Reproduce the paper
 
@@ -184,6 +186,7 @@ are estimates: measured time per plan on one H100 x number of plans.
 | Paper result | Script: `bash scripts/reproduce/<script>` | Cost |
 |---|---|---|
 | Planning (Table 1), all rows but NWM and RAE-NWM | `planning.sh` | 390 GPU-h |
+| Planning (Table 1), NWM row (one seed, as the paper) | `ROWS=nwm SEEDS=42 planning.sh` | not measured |
 | PADoom evaluation (ADoom vs PDoom) | `adoom_vs_pdoom.sh` | 150 GPU-h |
 | DMLab evaluation, JEPath row | `dmlab.sh` | 58 GPU-h |
 | ProcTHOR evaluation, JEPath and DINO-WM_prop rows | `procthor.sh` | 39 GPU-h |
@@ -261,7 +264,7 @@ done
 | `jepa_wm_pdoom.pt` | `runs/jepa_wm_pdoom_s84925/checkpoints/step_0116992.pt` | 45 GPU-h |
 | `dino_wm_pdoom.pt`, `dino_wm_adoom.pt`, `dino_wm_procthor.pt` | `runs/dino_wm_<dataset>_s0/checkpoints/step_0234000.pt` | 13 GPU-h each |
 | `ts_pdoom.pt`, `ts_adoom.pt` | `runs/ts_<dataset>_s0/checkpoints/step_0234000.pt` | 6 GPU-h each |
-| `nwm_pdoom.pt` (not released) | `runs/nwm_pdoom_s0/checkpoints/step_0117000.pt` | 47 GPU-h |
+| `nwm_pdoom.pt` | `runs/nwm_pdoom_s0/checkpoints/step_0117000.pt` | 47 GPU-h |
 | `rae_nwm_pdoom.pt` (not released) | `runs/rae_nwm_pdoom_s0/checkpoints/step_0117000.pt` | 36 GPU-h |
 | `gciql_pdoom_s<seed>.pt` (and Blind-GCIQL) | `runs/gciql_pdoom_s<seed>/checkpoints/step_0060000.pt` | 0.6 GPU-h each |
 | `gcbc_pdoom_s<seed>.pt` | `runs/gcbc_pdoom_s<seed>/checkpoints/step_0060000.pt` | 0.2 GPU-h each |
@@ -301,7 +304,8 @@ PADOOM=/data/PADoom bash ../scripts/reproduce/odometry.sh
 
 With no `blind_gciql_pdoom_s<seed>.pt` in `CHECKPOINTS`, `planning.sh` evaluates the GCIQL file
 with black frames (`options.black_frames=true`), which is what Blind-GCIQL is. NWM and RAE-NWM
-planning time was not measured for this release: run a slice first. A retrained model is a new
+planning time was not measured for this release: run a slice first. NWM planning decodes the 128
+candidates of an iteration in one batch and does not fit on a 40 GB GPU. A retrained model is a new
 sample of its recipe, not the paper's weights (docs/TRAINING.md, section 6): compare its cells with
 the paper's within the spread over seeds, not digit for digit.
 
